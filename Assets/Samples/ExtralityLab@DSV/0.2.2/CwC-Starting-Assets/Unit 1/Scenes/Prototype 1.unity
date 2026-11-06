@@ -1517,8 +1517,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 615d61be7fefccb4e8ab616cffa4c776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 10
-  turnSpeed: 5
+  speed: 25
+  turnSpeed: 40
   MoveAction:
     m_Name: Move
     m_Type: 0
