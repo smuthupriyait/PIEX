@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3047025716033082819}
   - component: {fileID: 3752280174321671799}
   - component: {fileID: 5451671163356377458}
+  - component: {fileID: 565169463810784761}
   m_Layer: 0
   m_Name: Food_Pizza_01
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 489826969916442274}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16077848, y: 0.9206102, z: 0.354509, w: -0.03083218}
+  m_LocalRotation: {x: 0.16077988, y: 0.9206093, z: 0.35451028, w: -0.03083463}
   m_LocalPosition: {x: -0.049999453, y: 0.00000030463045, z: 6.32}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
@@ -104,3 +105,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   speed: 40
+--- !u!114 &565169463810784761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 489826969916442274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba55c559ff0d2b47b4c76d31a3be792, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds

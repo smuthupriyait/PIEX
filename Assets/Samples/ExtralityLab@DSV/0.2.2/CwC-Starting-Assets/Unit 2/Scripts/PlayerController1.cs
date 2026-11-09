@@ -29,7 +29,7 @@ public class PlayerController1 : MonoBehaviour
         transform.Translate(Vector3.right * moveInput.x * Time.deltaTime * speed);
         if (fireAction.triggered)
         {
-            Debug.Log("Fired A PIZZA");
+          //  Debug.Log("Fired A PIZZA");
             Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);        }
     }
 }

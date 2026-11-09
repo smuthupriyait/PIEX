@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1519625574186642651}
   - component: {fileID: 1093035155195845557}
   - component: {fileID: 1952462552868828500}
+  - component: {fileID: 1940449836929874435}
   m_Layer: 0
   m_Name: Animal_Stag_01
   m_TagString: Untagged
@@ -78,6 +79,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   speed: 15
+--- !u!114 &1940449836929874435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928294563615937907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba55c559ff0d2b47b4c76d31a3be792, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!1 &2033765285287227499
 GameObject:
   m_ObjectHideFlags: 0
