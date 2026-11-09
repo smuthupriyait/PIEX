@@ -30,6 +30,6 @@ public class PlayerController1 : MonoBehaviour
         if (fireAction.triggered)
         {
             Debug.Log("Fired A PIZZA");
-        }
+            Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);        }
     }
 }
