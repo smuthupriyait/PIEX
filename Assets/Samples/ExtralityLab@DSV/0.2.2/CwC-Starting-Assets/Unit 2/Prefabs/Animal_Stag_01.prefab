@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1093035155195845557}
   - component: {fileID: 1952462552868828500}
   - component: {fileID: 1940449836929874435}
+  - component: {fileID: 4228806625272769632}
   - component: {fileID: 8346147250392463969}
   m_Layer: 0
   m_Name: Animal_Stag_01
@@ -92,6 +93,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba55c559ff0d2b47b4c76d31a3be792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
+--- !u!114 &4228806625272769632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 928294563615937907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 421c9a8fb79c2fd4e87cd56debd38aa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectCollisions
 --- !u!65 &8346147250392463969
 BoxCollider:
   m_ObjectHideFlags: 0

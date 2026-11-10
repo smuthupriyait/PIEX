@@ -748,6 +748,7 @@ GameObject:
   - component: {fileID: 5187562346421150667}
   - component: {fileID: 314288435804741356}
   - component: {fileID: 534220795373589455}
+  - component: {fileID: 947015972998043719}
   - component: {fileID: 4623306541230747079}
   m_Layer: 0
   m_Name: Animal_Doe_01
@@ -828,6 +829,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba55c559ff0d2b47b4c76d31a3be792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
+--- !u!114 &947015972998043719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5922998989368241778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 421c9a8fb79c2fd4e87cd56debd38aa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectCollisions
 --- !u!65 &4623306541230747079
 BoxCollider:
   m_ObjectHideFlags: 0
