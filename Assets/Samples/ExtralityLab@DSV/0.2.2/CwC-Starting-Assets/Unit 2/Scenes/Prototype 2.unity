@@ -660,7 +660,7 @@ Transform:
   m_GameObject: {fileID: 534669902}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.71, y: 25, z: 3.14}
+  m_LocalPosition: {x: 0.02, y: 25, z: 4.03}
   m_LocalScale: {x: 1, y: 20, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -710,11 +710,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &710239828 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 928294563615937907, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
-  m_PrefabInstance: {fileID: 6205833050368240725}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &992285705
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,9 +774,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
   animalPrefabs:
-  - {fileID: 710239828}
-  - {fileID: 2093467512}
-  - {fileID: 1975142924}
+  - {fileID: 5922998989368241778, guid: 64f4affce6b5beb49a4b83fb93f5b715, type: 3}
+  - {fileID: 7469433084776609135, guid: 9a22f0b792c450845a727005dfd4bb38, type: 3}
+  - {fileID: 928294563615937907, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
   spawnAction:
     m_Name: Spawn
     m_Type: 0
@@ -904,16 +899,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590138454}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1975142924 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5922998989368241778, guid: 64f4affce6b5beb49a4b83fb93f5b715, type: 3}
-  m_PrefabInstance: {fileID: 4702771455429437061}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2093467512 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7469433084776609135, guid: 9a22f0b792c450845a727005dfd4bb38, type: 3}
-  m_PrefabInstance: {fileID: 1888799883850609517}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1888799883850609517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1042,7 +1027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1519625574186642651, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.71
       objectReference: {fileID: 0}
     - target: {fileID: 1519625574186642651, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1050,7 +1035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1519625574186642651, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.88
+      value: -0.46
       objectReference: {fileID: 0}
     - target: {fileID: 1519625574186642651, guid: 6f9ac90f34d5eda418734c71c62edfd8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1096,6 +1081,10 @@ PrefabInstance:
     - target: {fileID: 489826969916442274, guid: 5c46b9c21cc814b4281f99274f533caa, type: 3}
       propertyPath: m_Name
       value: Food_Pizza_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 489826969916442274, guid: 5c46b9c21cc814b4281f99274f533caa, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6713481334638657386, guid: 5c46b9c21cc814b4281f99274f533caa, type: 3}
       propertyPath: m_LocalPosition.x
