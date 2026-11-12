@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2496028080228752180}
   - component: {fileID: 5209396418640603714}
   - component: {fileID: 917891368084196622}
+  - component: {fileID: -6890024069983756409}
   m_Layer: 0
   m_Name: FinishLine
   m_TagString: Finish
@@ -28,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 4357784153044021842}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40, y: 0, z: 2.66476}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112,3 +113,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-6890024069983756409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357784153044021842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 876b58b525307b143997f0cc0e8b2c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveLeft
