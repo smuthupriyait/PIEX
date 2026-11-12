@@ -65,6 +65,10 @@ public class PlayerController2 : MonoBehaviour
         {
             gameWon = true;
             Debug.Log("YOU WIN!");
+            // Stop the player when reaching the finish line
+            playerRb.linearVelocity = Vector3.zero;
+            playerRb.isKinematic = true;
+
             winText.SetActive(true); // Show victory message
         }
     }
