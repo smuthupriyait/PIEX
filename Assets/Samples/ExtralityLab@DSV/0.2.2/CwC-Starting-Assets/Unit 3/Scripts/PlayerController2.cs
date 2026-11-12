@@ -10,6 +10,7 @@ public class PlayerController2 : MonoBehaviour
     public bool isOnGround = true;
     public bool gameOver = false;
     public bool gameWon = false;
+    public GameObject winText; // Reference to victory message
     private Animator playerAnim;
     public ParticleSystem explosionParticle;
     public ParticleSystem dirtParticle;
@@ -64,6 +65,7 @@ public class PlayerController2 : MonoBehaviour
         {
             gameWon = true;
             Debug.Log("YOU WIN!");
+            winText.SetActive(true); // Show victory message
         }
     }
 }
