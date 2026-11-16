@@ -5,6 +5,9 @@ public class RotateCamera : MonoBehaviour
     // Reference to the C# class generated from the InputSystem_Actions asset
     private InputSystem_Actions controls;
 
+    // How fast the camera turns around the island (degrees per second). Editable in the Inspector.
+    public float rotationSpeed = 150f;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -29,6 +32,11 @@ public class RotateCamera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Read the Move action: x = left/right (A/D, arrows), y = forward/back (W/S)
+        Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
+        float horizontalInput = moveInput.x;
 
+        // Spin the Focal Point around the vertical (Y) axis; the child camera orbits with it
+        transform.Rotate(Vector3.up, horizontalInput * rotationSpeed * Time.deltaTime);
     }
 }
