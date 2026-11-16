@@ -12,10 +12,14 @@ public class SpawnManager4 : MonoBehaviour
     // How many enemies are currently in the scene. Public so we can watch it in the Inspector.
     public int enemyCount;
 
+    // Which wave we are on; also how many enemies that wave has. Public so we can watch it in the Inspector.
+    public int waveNumber = 1;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // (The first wave is now spawned by Update, because enemyCount is 0 at the start)
+        // Spawn wave 1 (waveNumber is 1, so 1 enemy) when the game starts
+        SpawnEnemyWave(waveNumber);
     }
 
     // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
@@ -47,10 +51,11 @@ public class SpawnManager4 : MonoBehaviour
         // Count every object in the scene that has the Enemy script on it
         enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
 
-        // No enemies left? Spawn a new wave
+        // No enemies left? Go to the next wave and spawn that many enemies
         if (enemyCount == 0)
         {
-            SpawnEnemyWave(3);
+            waveNumber++;
+            SpawnEnemyWave(waveNumber);
         }
     }
 }
