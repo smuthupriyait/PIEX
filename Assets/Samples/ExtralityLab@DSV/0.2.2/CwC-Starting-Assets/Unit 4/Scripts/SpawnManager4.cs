@@ -12,15 +12,21 @@ public class SpawnManager4 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Create one Enemy at a random position, using the prefab's own rotation
+        Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+    }
+
+    // Picks a random point on the island and gives (returns) it back to whoever called this method
+    private Vector3 GenerateSpawnPosition()
+    {
         // Pick a random X and Z between -spawnRange and +spawnRange
         float spawnPosX = Random.Range(-spawnRange, spawnRange);
         float spawnPosZ = Random.Range(-spawnRange, spawnRange);
 
         // Combine them into a position on the island (Y = 0 keeps it at ground level)
-        Vector3 spawnPos = new Vector3(spawnPosX, 0, spawnPosZ);
+        Vector3 randomPos = new Vector3(spawnPosX, 0, spawnPosZ);
 
-        // Create one Enemy at the random position, using the prefab's own rotation
-        Instantiate(enemyPrefab, spawnPos, enemyPrefab.transform.rotation);
+        return randomPos;
     }
 
     // Update is called once per frame
