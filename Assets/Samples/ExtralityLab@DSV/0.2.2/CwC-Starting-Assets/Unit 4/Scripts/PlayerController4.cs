@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // Named PlayerController4 because Unit 1 already has a class called PlayerController
@@ -61,7 +62,20 @@ public class PlayerController4 : MonoBehaviour
         {
             hasPowerup = true;
             Destroy(other.gameObject);
+
+            // Start the timer that will switch the powerup off again
+            StartCoroutine(PowerupCountdownRoutine());
         }
+    }
+
+    // A coroutine: a method that can pause and continue later
+    IEnumerator PowerupCountdownRoutine()
+    {
+        // Wait 7 seconds (the rest of the game keeps running meanwhile)
+        yield return new WaitForSeconds(7);
+
+        // Time is up: the player loses the powerup
+        hasPowerup = false;
     }
 
     // Called automatically when the player bumps into a solid (non-trigger) collider
