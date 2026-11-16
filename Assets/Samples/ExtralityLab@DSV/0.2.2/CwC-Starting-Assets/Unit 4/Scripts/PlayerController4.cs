@@ -6,14 +6,20 @@ public class PlayerController4 : MonoBehaviour
     // Reference to the C# class generated from the InputSystem_Actions asset
     private InputSystem_Actions controls;
 
-    // How fast the player turns (degrees per second). Editable in the Inspector.
-    public float rotationSpeed = 150f;
+    // How strongly the player is pushed forward. Editable in the Inspector.
+    public float playerSpeed = 150f;
+
+    // Reference to the Player's Rigidbody (the physics component)
+    private Rigidbody playerRb;
 
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
         // Create a runtime copy of the Input Actions so this script can use them
         controls = new InputSystem_Actions();
+
+        // Find the Rigidbody on this GameObject once and keep it for later
+        playerRb = GetComponent<Rigidbody>();
     }
 
     // OnEnable is called every time this component becomes enabled and active
@@ -31,7 +37,7 @@ public class PlayerController4 : MonoBehaviour
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
         float forwardInput = moveInput.y;
 
-        // Spin the Player around the vertical (Y) axis using forward/back input
-        transform.Rotate(Vector3.up, forwardInput * rotationSpeed * Time.deltaTime);
+        // Push the Player forward/back with a physics force so the ball rolls
+        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
