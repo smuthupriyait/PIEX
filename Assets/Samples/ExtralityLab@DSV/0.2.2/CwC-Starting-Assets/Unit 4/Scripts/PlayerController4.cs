@@ -12,6 +12,9 @@ public class PlayerController4 : MonoBehaviour
     // Reference to the Player's Rigidbody (the physics component)
     private Rigidbody playerRb;
 
+    // Reference to the Focal Point (the camera's parent), used for the push direction
+    private GameObject focalPoint;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -20,6 +23,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Find the Rigidbody on this GameObject once and keep it for later
         playerRb = GetComponent<Rigidbody>();
+
+        // Find the GameObject named "Focal Point" in the scene once and keep it
+        focalPoint = GameObject.Find("Focal Point");
     }
 
     // OnEnable is called every time this component becomes enabled and active
@@ -37,7 +43,7 @@ public class PlayerController4 : MonoBehaviour
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
         float forwardInput = moveInput.y;
 
-        // Push the Player forward/back with a physics force so the ball rolls
-        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
+        // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
+        playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
