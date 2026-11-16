@@ -27,5 +27,11 @@ public class Enemy : MonoBehaviour
 
         // Push the enemy in that direction
         enemyRb.AddForce(lookDirection * speed);
+
+        // If the enemy has fallen far below the island, remove it from the game
+        if (transform.position.y < -10)
+        {
+            Destroy(gameObject);
+        }
     }
 }

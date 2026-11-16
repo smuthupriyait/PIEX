@@ -9,11 +9,13 @@ public class SpawnManager4 : MonoBehaviour
     // How far from the centre (on X and Z) an enemy can spawn, so it stays on the island
     private float spawnRange = 9;
 
+    // How many enemies are currently in the scene. Public so we can watch it in the Inspector.
+    public int enemyCount;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Spawn the first wave of 3 enemies when the game starts
-        SpawnEnemyWave(3);
+        // (The first wave is now spawned by Update, because enemyCount is 0 at the start)
     }
 
     // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
@@ -42,6 +44,13 @@ public class SpawnManager4 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Count every object in the scene that has the Enemy script on it
+        enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
 
+        // No enemies left? Spawn a new wave
+        if (enemyCount == 0)
+        {
+            SpawnEnemyWave(3);
+        }
     }
 }
