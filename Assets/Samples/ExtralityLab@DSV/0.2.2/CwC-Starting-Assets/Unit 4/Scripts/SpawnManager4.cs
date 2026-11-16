@@ -12,15 +12,15 @@ public class SpawnManager4 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Spawn the first wave of enemies when the game starts
-        SpawnEnemyWave();
+        // Spawn the first wave of 3 enemies when the game starts
+        SpawnEnemyWave(3);
     }
 
-    // Spawns a wave of 3 enemies, each at its own random position
-    void SpawnEnemyWave()
+    // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
+    void SpawnEnemyWave(int enemiesToSpawn)
     {
-        // Repeat 3 times: i = 0, 1, 2
-        for (int i = 0; i < 3; i++)
+        // Repeat enemiesToSpawn times: i = 0, 1, 2, ...
+        for (int i = 0; i < enemiesToSpawn; i++)
         {
             Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
         }
