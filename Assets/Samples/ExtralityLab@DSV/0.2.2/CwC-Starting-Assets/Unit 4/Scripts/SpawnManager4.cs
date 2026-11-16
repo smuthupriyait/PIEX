@@ -15,11 +15,17 @@ public class SpawnManager4 : MonoBehaviour
     // Which wave we are on; also how many enemies that wave has. Public so we can watch it in the Inspector.
     public int waveNumber = 1;
 
+    // The Powerup prefab to create a copy of with each wave. Assigned in the Inspector.
+    public GameObject powerupPrefab;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // Spawn wave 1 (waveNumber is 1, so 1 enemy) when the game starts
         SpawnEnemyWave(waveNumber);
+
+        // Also spawn one powerup at a random position
+        Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
     }
 
     // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
@@ -56,6 +62,9 @@ public class SpawnManager4 : MonoBehaviour
         {
             waveNumber++;
             SpawnEnemyWave(waveNumber);
+
+            // Give the player a new powerup with every new wave
+            Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
         }
     }
 }
