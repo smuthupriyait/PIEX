@@ -15,6 +15,9 @@ public class PlayerController4 : MonoBehaviour
     // Reference to the Focal Point (the camera's parent), used for the push direction
     private GameObject focalPoint;
 
+    // True while the player has picked up a powerup. Public so we can watch it in the Inspector.
+    public bool hasPowerup;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -45,5 +48,16 @@ public class PlayerController4 : MonoBehaviour
 
         // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+    }
+
+    // Called automatically when the player enters a trigger collider (like the Powerup)
+    private void OnTriggerEnter(Collider other)
+    {
+        // Only react to objects tagged "Powerup"
+        if (other.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+        }
     }
 }
