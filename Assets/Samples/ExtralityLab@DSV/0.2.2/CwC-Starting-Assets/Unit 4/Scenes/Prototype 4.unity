@@ -534,6 +534,7 @@ GameObject:
   - component: {fileID: 1590000004}
   - component: {fileID: 1590000005}
   - component: {fileID: 1590000006}
+  - component: {fileID: 1590000021}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -706,3 +707,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35530ce107aa4541905435ba361278e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotateCamera
+--- !u!114 &1590000021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa91f2630a4341ac8c636446fe830cb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController4
+  rotationSpeed: 150
