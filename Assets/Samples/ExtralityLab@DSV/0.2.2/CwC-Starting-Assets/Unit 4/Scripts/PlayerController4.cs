@@ -18,6 +18,9 @@ public class PlayerController4 : MonoBehaviour
     // True while the player has picked up a powerup. Public so we can watch it in the Inspector.
     public bool hasPowerup;
 
+    // How hard enemies are knocked away when we hit them with the powerup
+    private float powerupStrength = 15.0f;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -67,6 +70,15 @@ public class PlayerController4 : MonoBehaviour
         // Only react when we hit an Enemy AND we currently have the powerup
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
+            // Get the Rigidbody of the enemy we hit
+            Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
+
+            // Direction from the player to the enemy (pointing away from the player)
+            Vector3 awayFromPlayer = (collision.gameObject.transform.position - transform.position);
+
+            // Give the enemy one strong, instant push away from the player
+            enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
+
             Debug.Log("Collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
         }
     }
