@@ -22,6 +22,9 @@ public class PlayerController4 : MonoBehaviour
     // How hard enemies are knocked away when we hit them with the powerup
     private float powerupStrength = 15.0f;
 
+    // The ring shown around the player while the powerup is active. Assigned in the Inspector.
+    public GameObject powerupIndicator;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -52,6 +55,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+
+        // Keep the indicator under the player (0.5 lower, around the ball's base)
+        powerupIndicator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
     }
 
     // Called automatically when the player enters a trigger collider (like the Powerup)
@@ -65,6 +71,9 @@ public class PlayerController4 : MonoBehaviour
 
             // Start the timer that will switch the powerup off again
             StartCoroutine(PowerupCountdownRoutine());
+
+            // Show the indicator ring
+            powerupIndicator.gameObject.SetActive(true);
         }
     }
 
@@ -76,6 +85,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Time is up: the player loses the powerup
         hasPowerup = false;
+
+        // Hide the indicator ring again
+        powerupIndicator.gameObject.SetActive(false);
     }
 
     // Called automatically when the player bumps into a solid (non-trigger) collider
