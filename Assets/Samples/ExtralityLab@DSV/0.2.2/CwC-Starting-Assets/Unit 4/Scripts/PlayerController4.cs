@@ -60,4 +60,14 @@ public class PlayerController4 : MonoBehaviour
             Destroy(other.gameObject);
         }
     }
+
+    // Called automatically when the player bumps into a solid (non-trigger) collider
+    private void OnCollisionEnter(Collision collision)
+    {
+        // Only react when we hit an Enemy AND we currently have the powerup
+        if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
+        {
+            Debug.Log("Collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
+        }
+    }
 }
