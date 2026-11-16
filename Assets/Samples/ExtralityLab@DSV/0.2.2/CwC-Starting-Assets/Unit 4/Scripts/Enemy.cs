@@ -22,7 +22,10 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Push the enemy in the direction from itself to the player
-        enemyRb.AddForce((player.transform.position - transform.position).normalized * speed);
+        // Direction from the enemy to the player, with length 1
+        Vector3 lookDirection = (player.transform.position - transform.position).normalized;
+
+        // Push the enemy in that direction
+        enemyRb.AddForce(lookDirection * speed);
     }
 }
