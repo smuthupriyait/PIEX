@@ -141,3 +141,4 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Target
   pointValue: 10
+  explosionParticle: {fileID: 2478549635105912040, guid: af6bd33e0f6764e9db363e9437e7c198, type: 3}

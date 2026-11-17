@@ -8,6 +8,9 @@ public class Target : MonoBehaviour
     // How many points this target is worth (negative for the bad target). Set on each prefab in the Inspector.
     public int pointValue;
 
+    // The explosion effect shown when this target is clicked. Set on each prefab in the Inspector.
+    public ParticleSystem explosionParticle;
+
     // Reference to this target's Rigidbody (the physics component)
     private Rigidbody targetRb;
 
@@ -63,6 +66,9 @@ public class Target : MonoBehaviour
                 if (hit.transform == transform)
                 {
                     Destroy(gameObject);
+
+                    // Create the explosion effect where the target was
+                    Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
 
                     // The player clicked this target: add its points (a negative value takes points away)
                     gameManager.UpdateScore(pointValue);
