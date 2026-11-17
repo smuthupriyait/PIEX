@@ -49,7 +49,8 @@ public class Target : MonoBehaviour
     void Update()
     {
         // True only on the one frame when the left mouse button goes down
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        // Only react to clicks while the game is still running
+        if (Mouse.current.leftButton.wasPressedThisFrame && gameManager.isGameActive)
         {
             Debug.Log("Mouse was clicked");
 

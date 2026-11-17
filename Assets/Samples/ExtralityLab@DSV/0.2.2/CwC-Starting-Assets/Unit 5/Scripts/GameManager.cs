@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     // The "Game Over" text on the screen (hidden at the start). Assigned in the Inspector.
     public TextMeshProUGUI gameOverText;
 
+    // True while the game is running; false after Game Over. Public so Target can read it.
+    public bool isGameActive;
+
     // Seconds to wait between spawns
     private float spawnRate = 1.0f;
 
@@ -27,6 +30,9 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // The game is running (must be set before the spawn loop starts)
+        isGameActive = true;
+
         // Start the spawning coroutine; it keeps running in the background
         StartCoroutine(SpawnTarget());
 
@@ -41,10 +47,10 @@ public class GameManager : MonoBehaviour
 
     }
 
-    // A coroutine that spawns one random target every spawnRate seconds, forever
+    // A coroutine that spawns one random target every spawnRate seconds, as long as the game is active
     IEnumerator SpawnTarget()
     {
-        while (true)
+        while (isGameActive)
         {
             // Pause here for spawnRate seconds (the game keeps running meanwhile)
             yield return new WaitForSeconds(spawnRate);
@@ -69,5 +75,8 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         gameOverText.gameObject.SetActive(true);
+
+        // Stop the game: no more spawning, no more scoring
+        isGameActive = false;
     }
 }
