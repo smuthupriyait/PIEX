@@ -46,6 +46,16 @@ public class Target : MonoBehaviour
 
             // Draw that ray in red in the Scene view for 2 seconds, 100 units long, so we can see it
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
+
+            // Send the ray into the scene; if it hits a collider, the details are stored in "hit"
+            if (Physics.Raycast(ray, out RaycastHit hit))
+            {
+                // If ray hit this enemy, destroy it
+                if (hit.transform == transform)
+                {
+                    Destroy(gameObject);
+                }
+            }
         }
     }
 
