@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     // The Score Text on the screen. Assigned in the Inspector.
     public TextMeshProUGUI scoreText;
 
+    // The "Game Over" text on the screen (hidden at the start). Assigned in the Inspector.
+    public TextMeshProUGUI gameOverText;
+
     // Seconds to wait between spawns
     private float spawnRate = 1.0f;
 
@@ -24,6 +27,9 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Test only: switch the hidden Game Over text on (moved into a GameOver method in the next step)
+        gameOverText.gameObject.SetActive(true);
+
         // Start the spawning coroutine; it keeps running in the background
         StartCoroutine(SpawnTarget());
 
