@@ -43,8 +43,8 @@ public class GameManager : MonoBehaviour
         // Empty now: the game waits on the title screen until a difficulty button calls StartGame()
     }
 
-    // Starts the game. Called by a difficulty button (Easy, Medium or Hard).
-    public void StartGame()
+    // Starts the game. Called by a difficulty button: difficulty is 1 (Easy), 2 (Medium) or 3 (Hard).
+    public void StartGame(int difficulty)
     {
         // The game is running (must be set before the spawn loop starts)
         isGameActive = true;
@@ -58,6 +58,9 @@ public class GameManager : MonoBehaviour
 
         // Hide the whole title screen (title text and all three buttons) in one go
         titleScreen.gameObject.SetActive(false);
+
+        // Higher difficulty = shorter wait between spawns (Easy 1 s, Medium 0.5 s, Hard 0.33 s)
+        spawnRate /= difficulty;
     }
 
     // Update is called once per frame

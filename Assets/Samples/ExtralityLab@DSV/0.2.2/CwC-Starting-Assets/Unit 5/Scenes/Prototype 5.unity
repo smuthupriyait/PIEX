@@ -2359,6 +2359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
+  difficulty: 1
 --- !u!114 &700600096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2371,6 +2372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
+  difficulty: 2
 --- !u!114 &700600116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2383,6 +2385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
+  difficulty: 3
 --- !u!1 &700600131
 GameObject:
   m_ObjectHideFlags: 0

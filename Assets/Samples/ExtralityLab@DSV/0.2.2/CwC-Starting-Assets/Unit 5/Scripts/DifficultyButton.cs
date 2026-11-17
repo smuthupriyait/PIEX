@@ -11,6 +11,9 @@ public class DifficultyButton : MonoBehaviour
     // Reference to the GameManager script, so the button can start the game
     private GameManager gameManager;
 
+    // This button's difficulty: Easy = 1, Medium = 2, Hard = 3. Set in the Inspector.
+    public int difficulty;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,7 +38,7 @@ public class DifficultyButton : MonoBehaviour
     {
         Debug.Log(gameObject.name + " was clicked");
 
-        // Start the game
-        gameManager.StartGame();
+        // Start the game with this button's difficulty
+        gameManager.StartGame(difficulty);
     }
 }
