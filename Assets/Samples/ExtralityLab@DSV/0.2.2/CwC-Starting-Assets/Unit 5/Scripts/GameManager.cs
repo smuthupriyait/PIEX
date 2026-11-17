@@ -1,22 +1,44 @@
+// Gives us IEnumerator, needed for coroutines
+using System.Collections;
 // Gives us the List<T> type (a list that can grow and shrink)
 using System.Collections.Generic;
 using UnityEngine;
 
-// The Game Manager controls the game: for now it just holds the list of targets it can spawn
+// The Game Manager controls the game: it spawns random targets over time
 public class GameManager : MonoBehaviour
 {
     // All the target prefabs (Good 1, Good 2, Good 3, Bad 1). Assigned in the Inspector.
     public List<GameObject> targets;
 
+    // Seconds to wait between spawns
+    private float spawnRate = 1.0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        // Start the spawning coroutine; it keeps running in the background
+        StartCoroutine(SpawnTarget());
     }
 
     // Update is called once per frame
     void Update()
     {
 
+    }
+
+    // A coroutine that spawns one random target every spawnRate seconds, forever
+    IEnumerator SpawnTarget()
+    {
+        while (true)
+        {
+            // Pause here for spawnRate seconds (the game keeps running meanwhile)
+            yield return new WaitForSeconds(spawnRate);
+
+            // Pick a random position in the list: 0, 1, 2 or 3 (targets.Count itself is never picked)
+            int index = Random.Range(0, targets.Count);
+
+            // Create a copy of that target prefab; its Target script then tosses it into the air
+            Instantiate(targets[index]);
+        }
     }
 }
