@@ -13,11 +13,20 @@ public class DifficultyButton : MonoBehaviour
     {
         // Find the Button component on this button object and keep it
         button = GetComponent<Button>();
+
+        // When this button is clicked, run SetDifficulty (no () here: we pass the method, we don't call it)
+        button.onClick.AddListener(SetDifficulty);
     }
 
     // Update is called once per frame
     void Update()
     {
 
+    }
+
+    // Runs when this button is clicked; for now it just prints which button it was
+    void SetDifficulty()
+    {
+        Debug.Log(gameObject.name + " was clicked");
     }
 }
