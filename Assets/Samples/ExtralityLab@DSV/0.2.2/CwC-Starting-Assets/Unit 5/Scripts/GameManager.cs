@@ -2,6 +2,8 @@
 using System.Collections;
 // Gives us the List<T> type (a list that can grow and shrink)
 using System.Collections.Generic;
+// Gives us TextMeshProUGUI (TextMeshPro text on a Canvas)
+using TMPro;
 using UnityEngine;
 
 // The Game Manager controls the game: it spawns random targets over time
@@ -10,14 +12,24 @@ public class GameManager : MonoBehaviour
     // All the target prefabs (Good 1, Good 2, Good 3, Bad 1). Assigned in the Inspector.
     public List<GameObject> targets;
 
+    // The Score Text on the screen. Assigned in the Inspector.
+    public TextMeshProUGUI scoreText;
+
     // Seconds to wait between spawns
     private float spawnRate = 1.0f;
+
+    // The player's current score
+    private int score;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // Start the spawning coroutine; it keeps running in the background
         StartCoroutine(SpawnTarget());
+
+        // The game starts with 0 points; show that on the screen
+        score = 0;
+        scoreText.text = "Score: " + score;
     }
 
     // Update is called once per frame

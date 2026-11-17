@@ -780,6 +780,7 @@ MonoBehaviour:
   - {fileID: 1906384758145082, guid: 3e24f9b9f38049c7a713c34ca0ad2cc0, type: 3}
   - {fileID: 1529207471264370, guid: 7f345b110e2b44d3871eea6f499afd90, type: 3}
   - {fileID: 1758002909022086, guid: 5704256ee01e4ba1aed1487ef63771de, type: 3}
+  scoreText: {fileID: 700600024}
 --- !u!1 &700600001
 GameObject:
   m_ObjectHideFlags: 0
