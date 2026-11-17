@@ -40,6 +40,12 @@ public class Target : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Debug.Log("Mouse was clicked");
+
+            // Make a ray (an invisible line) from the camera through the point where the mouse is
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+            // Draw that ray in red in the Scene view for 2 seconds, 100 units long, so we can see it
+            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
         }
     }
 
