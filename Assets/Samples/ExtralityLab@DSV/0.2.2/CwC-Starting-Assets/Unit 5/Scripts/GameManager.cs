@@ -5,6 +5,8 @@ using System.Collections.Generic;
 // Gives us TextMeshProUGUI (TextMeshPro text on a Canvas)
 using TMPro;
 using UnityEngine;
+// Gives us SceneManager, used to reload the scene
+using UnityEngine.SceneManagement;
 
 // The Game Manager controls the game: it spawns random targets over time
 public class GameManager : MonoBehaviour
@@ -78,5 +80,11 @@ public class GameManager : MonoBehaviour
 
         // Stop the game: no more spawning, no more scoring
         isGameActive = false;
+    }
+
+    // Called by the Restart Button: loads the current scene again, so everything starts fresh
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
