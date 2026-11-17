@@ -8,6 +8,9 @@ public class Target : MonoBehaviour
     // Reference to this target's Rigidbody (the physics component)
     private Rigidbody targetRb;
 
+    // Reference to the GameManager script, so we can add points to the score
+    private GameManager gameManager;
+
     // Smallest and largest upward throw strength
     private float minSpeed = 12;
     private float maxSpeed = 16;
@@ -31,6 +34,9 @@ public class Target : MonoBehaviour
         targetRb.AddForce(RandomForce(), ForceMode.Impulse);
         targetRb.AddTorque(RandomTorque(), RandomTorque(), RandomTorque(), ForceMode.Impulse);
         transform.position = RandomSpawnPos();
+
+        // Find the object named "Game Manager" and get its GameManager script
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
     }
 
     // Update is called once per frame
@@ -54,6 +60,9 @@ public class Target : MonoBehaviour
                 if (hit.transform == transform)
                 {
                     Destroy(gameObject);
+
+                    // The player clicked this target: add 5 points
+                    gameManager.UpdateScore(5);
                 }
             }
         }
