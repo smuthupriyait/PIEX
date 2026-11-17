@@ -782,6 +782,7 @@ MonoBehaviour:
   - {fileID: 1758002909022086, guid: 5704256ee01e4ba1aed1487ef63771de, type: 3}
   scoreText: {fileID: 700600024}
   gameOverText: {fileID: 700600034}
+  restartButton: {fileID: 700600045}
 --- !u!1 &700600001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1178,7 +1179,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &700600042
 RectTransform:
   m_ObjectHideFlags: 0

@@ -7,6 +7,8 @@ using TMPro;
 using UnityEngine;
 // Gives us SceneManager, used to reload the scene
 using UnityEngine.SceneManagement;
+// Gives us the Button type (UI buttons)
+using UnityEngine.UI;
 
 // The Game Manager controls the game: it spawns random targets over time
 public class GameManager : MonoBehaviour
@@ -19,6 +21,9 @@ public class GameManager : MonoBehaviour
 
     // The "Game Over" text on the screen (hidden at the start). Assigned in the Inspector.
     public TextMeshProUGUI gameOverText;
+
+    // The Restart button (hidden at the start). Assigned in the Inspector.
+    public Button restartButton;
 
     // True while the game is running; false after Game Over. Public so Target can read it.
     public bool isGameActive;
@@ -80,6 +85,9 @@ public class GameManager : MonoBehaviour
 
         // Stop the game: no more spawning, no more scoring
         isGameActive = false;
+
+        // Show the Restart button so the player can play again
+        restartButton.gameObject.SetActive(true);
     }
 
     // Called by the Restart Button: loads the current scene again, so everything starts fresh
