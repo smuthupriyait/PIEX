@@ -1,4 +1,6 @@
 using UnityEngine;
+// Gives us Mouse.current (the new Input System's mouse)
+using UnityEngine.InputSystem;
 
 // Attached to every target (the 3 good objects and the bad one).
 public class Target : MonoBehaviour
@@ -34,7 +36,11 @@ public class Target : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        // True only on the one frame when the left mouse button goes down
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Debug.Log("Mouse was clicked");
+        }
     }
 
     // Returns an upward force with a random strength between minSpeed and maxSpeed
