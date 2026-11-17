@@ -8,6 +8,9 @@ public class DifficultyButton : MonoBehaviour
     // Reference to the Button component on this same object
     private Button button;
 
+    // Reference to the GameManager script, so the button can start the game
+    private GameManager gameManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +19,9 @@ public class DifficultyButton : MonoBehaviour
 
         // When this button is clicked, run SetDifficulty (no () here: we pass the method, we don't call it)
         button.onClick.AddListener(SetDifficulty);
+
+        // Find the object named "Game Manager" and get its GameManager script
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
     }
 
     // Update is called once per frame
@@ -28,5 +34,8 @@ public class DifficultyButton : MonoBehaviour
     void SetDifficulty()
     {
         Debug.Log(gameObject.name + " was clicked");
+
+        // Start the game
+        gameManager.StartGame();
     }
 }

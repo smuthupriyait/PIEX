@@ -37,6 +37,12 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Empty now: the game waits on the title screen until a difficulty button calls StartGame()
+    }
+
+    // Starts the game. Called by a difficulty button (Easy, Medium or Hard).
+    public void StartGame()
+    {
         // The game is running (must be set before the spawn loop starts)
         isGameActive = true;
 
