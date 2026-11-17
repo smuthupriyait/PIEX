@@ -25,6 +25,9 @@ public class GameManager : MonoBehaviour
     // The Restart button (hidden at the start). Assigned in the Inspector.
     public Button restartButton;
 
+    // The Title Screen group (title text + difficulty buttons). Assigned in the Inspector.
+    public GameObject titleScreen;
+
     // True while the game is running; false after Game Over. Public so Target can read it.
     public bool isGameActive;
 
@@ -52,6 +55,9 @@ public class GameManager : MonoBehaviour
         // The game starts with 0 points; show that on the screen
         score = 0;
         UpdateScore(0);
+
+        // Hide the whole title screen (title text and all three buttons) in one go
+        titleScreen.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
