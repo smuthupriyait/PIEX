@@ -1584,6 +1584,7 @@ GameObject:
   - component: {fileID: 700600073}
   - component: {fileID: 700600074}
   - component: {fileID: 700600075}
+  - component: {fileID: 700600076}
   m_Layer: 5
   m_Name: Easy Button
   m_TagString: Untagged
@@ -1842,6 +1843,7 @@ GameObject:
   - component: {fileID: 700600093}
   - component: {fileID: 700600094}
   - component: {fileID: 700600095}
+  - component: {fileID: 700600096}
   m_Layer: 5
   m_Name: Medium Button
   m_TagString: Untagged
@@ -2100,6 +2102,7 @@ GameObject:
   - component: {fileID: 700600113}
   - component: {fileID: 700600114}
   - component: {fileID: 700600115}
+  - component: {fileID: 700600116}
   m_Layer: 5
   m_Name: Hard Button
   m_TagString: Untagged
@@ -2346,6 +2349,42 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &700600076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700600071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
+--- !u!114 &700600096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700600091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
+--- !u!114 &700600116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700600111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9271651ebe5409ba4dc6ea2caf15f12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyButton
 --- !u!1 &700600011
 GameObject:
   m_ObjectHideFlags: 0
