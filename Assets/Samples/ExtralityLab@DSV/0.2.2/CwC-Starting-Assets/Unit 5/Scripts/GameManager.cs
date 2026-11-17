@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
 
         // The game starts with 0 points; show that on the screen
         score = 0;
-        scoreText.text = "Score: " + score;
+        UpdateScore(0);
     }
 
     // Update is called once per frame
@@ -51,6 +51,16 @@ public class GameManager : MonoBehaviour
 
             // Create a copy of that target prefab; its Target script then tosses it into the air
             Instantiate(targets[index]);
+
+            // Test only: add 5 points for every spawned target (removed again in the next step)
+            UpdateScore(5);
         }
+    }
+
+    // Adds scoreToAdd to the score and shows the new score on the screen
+    private void UpdateScore(int scoreToAdd)
+    {
+        score += scoreToAdd;
+        scoreText.text = "Score: " + score;
     }
 }
