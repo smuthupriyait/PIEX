@@ -59,6 +59,16 @@ public class Target : MonoBehaviour
         }
     }
 
+    // Called automatically when this target enters a trigger collider (like the Sensor below the screen)
+    private void OnTriggerEnter(Collider other)
+    {
+        // Only react to the object tagged "DestroyZone"
+        if (other.CompareTag("DestroyZone"))
+        {
+            Destroy(gameObject);
+        }
+    }
+
     // Returns an upward force with a random strength between minSpeed and maxSpeed
     private Vector3 RandomForce()
     {

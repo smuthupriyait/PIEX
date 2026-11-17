@@ -8,6 +8,7 @@ TagManager:
   - Obstacle
   - Powerup
   - Enemy
+  - DestroyZone
   layers:
   - Default
   - TransparentFX
