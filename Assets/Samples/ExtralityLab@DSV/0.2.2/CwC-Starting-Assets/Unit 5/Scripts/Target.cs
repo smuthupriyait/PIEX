@@ -84,6 +84,12 @@ public class Target : MonoBehaviour
         if (other.CompareTag("DestroyZone"))
         {
             Destroy(gameObject);
+
+            // Missing a good target ends the game; missing the bad one is fine
+            if (!gameObject.CompareTag("Bad"))
+            {
+                gameManager.GameOver();
+            }
         }
     }
 

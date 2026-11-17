@@ -27,9 +27,6 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Test only: switch the hidden Game Over text on (moved into a GameOver method in the next step)
-        gameOverText.gameObject.SetActive(true);
-
         // Start the spawning coroutine; it keeps running in the background
         StartCoroutine(SpawnTarget());
 
@@ -66,5 +63,11 @@ public class GameManager : MonoBehaviour
     {
         score += scoreToAdd;
         scoreText.text = "Score: " + score;
+    }
+
+    // Ends the game: shows the Game Over text. Public so Target can call it.
+    public void GameOver()
+    {
+        gameOverText.gameObject.SetActive(true);
     }
 }

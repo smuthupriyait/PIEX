@@ -9,6 +9,7 @@ TagManager:
   - Powerup
   - Enemy
   - DestroyZone
+  - Bad
   layers:
   - Default
   - TransparentFX
