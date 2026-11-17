@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 // Attached to every target (the 3 good objects and the bad one).
 public class Target : MonoBehaviour
 {
+    // How many points this target is worth (negative for the bad target). Set on each prefab in the Inspector.
+    public int pointValue;
+
     // Reference to this target's Rigidbody (the physics component)
     private Rigidbody targetRb;
 
@@ -61,8 +64,8 @@ public class Target : MonoBehaviour
                 {
                     Destroy(gameObject);
 
-                    // The player clicked this target: add 5 points
-                    gameManager.UpdateScore(5);
+                    // The player clicked this target: add its points (a negative value takes points away)
+                    gameManager.UpdateScore(pointValue);
                 }
             }
         }
