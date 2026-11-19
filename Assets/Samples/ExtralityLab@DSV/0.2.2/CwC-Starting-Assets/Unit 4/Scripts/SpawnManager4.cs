@@ -1,3 +1,5 @@
+// Gives us TextMeshProUGUI (TextMeshPro text on a Canvas)
+using TMPro;
 using UnityEngine;
 
 // Named SpawnManager4 because Unit 2 already has a class called SpawnManager
@@ -18,6 +20,9 @@ public class SpawnManager4 : MonoBehaviour
     // The Powerup prefab to create a copy of with each wave. Assigned in the Inspector.
     public GameObject powerupPrefab;
 
+    // The "Wave: 1" text on the screen. Assigned in the Inspector.
+    public TextMeshProUGUI waveText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,6 +36,9 @@ public class SpawnManager4 : MonoBehaviour
     // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
     void SpawnEnemyWave(int enemiesToSpawn)
     {
+        // Show the current wave number on the screen
+        waveText.text = "Wave: " + waveNumber;
+
         // Repeat enemiesToSpawn times: i = 0, 1, 2, ...
         for (int i = 0; i < enemiesToSpawn; i++)
         {
