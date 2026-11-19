@@ -19,6 +19,9 @@ public class PlayerController4 : MonoBehaviour
     // True while the player has picked up a powerup. Public so we can watch it in the Inspector.
     public bool hasPowerup;
 
+    // Which type of powerup the player has picked up. Public so we can watch it in the Inspector.
+    public PowerupType currentPowerupType;
+
     // How hard enemies are knocked away when we hit them with the powerup
     private float powerupStrength = 15.0f;
 
@@ -35,6 +38,10 @@ public class PlayerController4 : MonoBehaviour
     public AudioClip powerupSound;
     public AudioClip hitSound;
     public AudioClip fallSound;
+
+    // Particle effects (from the Unit 4 Course Library). Assigned in the Inspector.
+    public ParticleSystem hitParticle;
+    public ParticleSystem powerupParticle;
 
     // Where the player starts; used to respawn after falling off
     private Vector3 startPosition;
@@ -113,6 +120,14 @@ public class PlayerController4 : MonoBehaviour
         }
     }
 
+    // Creates a copy of a particle effect at a position, and removes that copy after 2 seconds
+    // (the effect is finished by then; this stops old copies from piling up in the Hierarchy)
+    private void PlayEffect(ParticleSystem effect, Vector3 position)
+    {
+        ParticleSystem copy = Instantiate(effect, position, effect.transform.rotation);
+        Destroy(copy.gameObject, 2f);
+    }
+
     // Puts the player back at its start position and stops all its movement
     private void Respawn()
     {
@@ -128,10 +143,17 @@ public class PlayerController4 : MonoBehaviour
         if (other.CompareTag("Powerup"))
         {
             hasPowerup = true;
+
+            // Read which type of powerup this is (from its Powerup4 script) and remember it
+            currentPowerupType = other.GetComponent<Powerup4>().powerupType;
+
             Destroy(other.gameObject);
 
             // Play the powerup sound once
             playerAudio.PlayOneShot(powerupSound, 1.0f);
+
+            // Show a burst where the powerup was
+            PlayEffect(powerupParticle, other.transform.position);
 
             // Start the timer that will switch the powerup off again
             StartCoroutine(PowerupCountdownRoutine());
@@ -161,10 +183,13 @@ public class PlayerController4 : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             playerAudio.PlayOneShot(hitSound, 1.0f);
+
+            // Show sparks at the exact point where the two balls touched
+            PlayEffect(hitParticle, collision.GetContact(0).point);
         }
 
-        // Only react when we hit an Enemy AND we currently have the powerup
-        if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
+        // Only react when we hit an Enemy AND we currently have the Knockback powerup
+        if (collision.gameObject.CompareTag("Enemy") && hasPowerup && currentPowerupType == PowerupType.Knockback)
         {
             // Get the Rigidbody of the enemy we hit
             Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
