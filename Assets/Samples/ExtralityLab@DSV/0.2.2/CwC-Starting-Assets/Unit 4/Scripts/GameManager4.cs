@@ -16,14 +16,34 @@ public class GameManager4 : MonoBehaviour
     // The Restart button (hidden at the start). Assigned in the Inspector.
     public Button restartButton;
 
-    // True while the game is running; false after Game Over. Public so other scripts can read it.
+    // The Title Screen group (title text + Start button). Assigned in the Inspector.
+    public GameObject titleScreen;
+
+    // True while the game is running; false on the title screen and after Game Over. Public so other scripts can read it.
     public bool isGameActive;
+
+    // Reference to the SpawnManager4 script, so we can tell it to start spawning
+    private SpawnManager4 spawnManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // The game is running as soon as the scene starts
+        // Find the object named "Spawn Manager" and get its SpawnManager4 script.
+        // The game does NOT start here any more: it waits on the title screen until the Start button is clicked.
+        spawnManager = GameObject.Find("Spawn Manager").GetComponent<SpawnManager4>();
+    }
+
+    // Called by the Start Button: starts the game
+    public void StartGame()
+    {
+        // The game is running
         isGameActive = true;
+
+        // Hide the whole title screen (title text and Start button) in one go
+        titleScreen.SetActive(false);
+
+        // Spawn wave 1 and the first powerup
+        spawnManager.StartSpawning();
     }
 
     // Ends the game: shows the Game Over text and the Restart button. Called by the Player when it falls off.

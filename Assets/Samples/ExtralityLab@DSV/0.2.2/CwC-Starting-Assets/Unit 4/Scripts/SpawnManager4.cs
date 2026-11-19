@@ -32,7 +32,13 @@ public class SpawnManager4 : MonoBehaviour
         // Find the object named "Game Manager" and get its GameManager4 script
         gameManager = GameObject.Find("Game Manager").GetComponent<GameManager4>();
 
-        // Spawn wave 1 (waveNumber is 1, so 1 enemy) when the game starts
+        // Nothing is spawned here any more: the Game Manager calls StartSpawning() when the Start button is clicked
+    }
+
+    // Called by the Game Manager when the game starts
+    public void StartSpawning()
+    {
+        // Spawn wave 1 (waveNumber is 1, so 1 enemy)
         SpawnEnemyWave(waveNumber);
 
         // Also spawn one powerup at a random position

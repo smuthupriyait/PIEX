@@ -66,6 +66,12 @@ public class PlayerController4 : MonoBehaviour
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
         float forwardInput = moveInput.y;
 
+        // Only let the player roll while the game is running (not on the title screen or after Game Over)
+        if (!gameManager.isGameActive)
+        {
+            forwardInput = 0;
+        }
+
         // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
 
