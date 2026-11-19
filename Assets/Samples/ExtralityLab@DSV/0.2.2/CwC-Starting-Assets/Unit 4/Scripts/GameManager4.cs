@@ -19,6 +19,12 @@ public class GameManager4 : MonoBehaviour
     // The Title Screen group (title text + Start button). Assigned in the Inspector.
     public GameObject titleScreen;
 
+    // The "Lives: 3" text on the screen. Assigned in the Inspector.
+    public TextMeshProUGUI livesText;
+
+    // How many lives the player has left
+    private int lives;
+
     // True while the game is running; false on the title screen and after Game Over. Public so other scripts can read it.
     public bool isGameActive;
 
@@ -42,11 +48,27 @@ public class GameManager4 : MonoBehaviour
         // Hide the whole title screen (title text and Start button) in one go
         titleScreen.SetActive(false);
 
+        // The player starts with 3 lives; show that on the screen
+        lives = 3;
+        livesText.text = "Lives: " + lives;
+
         // Spawn wave 1 and the first powerup
         spawnManager.StartSpawning();
     }
 
-    // Ends the game: shows the Game Over text and the Restart button. Called by the Player when it falls off.
+    // Called by the Player when it falls off: takes away one life, and ends the game when none are left
+    public void LoseLife()
+    {
+        lives--;
+        livesText.text = "Lives: " + lives;
+
+        if (lives <= 0)
+        {
+            GameOver();
+        }
+    }
+
+    // Ends the game: shows the Game Over text and the Restart button. Called by LoseLife() when no lives are left.
     public void GameOver()
     {
         // Stop the game: no more new waves

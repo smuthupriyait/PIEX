@@ -36,6 +36,9 @@ public class PlayerController4 : MonoBehaviour
     public AudioClip hitSound;
     public AudioClip fallSound;
 
+    // Where the player starts; used to respawn after falling off
+    private Vector3 startPosition;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -53,6 +56,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Find the Audio Source on this Player once and keep it
         playerAudio = GetComponent<AudioSource>();
+
+        // Remember where the player starts (the middle of the island), so we can respawn there
+        startPosition = transform.position;
     }
 
     // OnEnable is called every time this component becomes enabled and active
@@ -89,15 +95,30 @@ public class PlayerController4 : MonoBehaviour
         // Keep the indicator under the player (0.5 lower, around the ball's base)
         powerupIndicator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
 
-        // If the player has fallen far below the island (and the game is still running), it's Game Over.
-        // The isGameActive check makes sure GameOver() runs only once, not every frame while falling.
+        // If the player has fallen far below the island (and the game is still running), it loses a life.
+        // The isGameActive check makes sure this does not happen again every frame after Game Over.
         if (transform.position.y < -10 && gameManager.isGameActive)
         {
-            gameManager.GameOver();
-
             // Play the fall sound once
             playerAudio.PlayOneShot(fallSound, 1.0f);
+
+            // Take away one life (the Game Manager ends the game when no lives are left)
+            gameManager.LoseLife();
+
+            // Still playing? Then put the player back in the middle of the island
+            if (gameManager.isGameActive)
+            {
+                Respawn();
+            }
         }
+    }
+
+    // Puts the player back at its start position and stops all its movement
+    private void Respawn()
+    {
+        transform.position = startPosition;
+        playerRb.linearVelocity = Vector3.zero;
+        playerRb.angularVelocity = Vector3.zero;
     }
 
     // Called automatically when the player enters a trigger collider (like the Powerup)
