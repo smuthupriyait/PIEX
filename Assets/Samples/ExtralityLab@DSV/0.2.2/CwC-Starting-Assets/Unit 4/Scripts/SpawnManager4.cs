@@ -23,6 +23,12 @@ public class SpawnManager4 : MonoBehaviour
     // The "Wave: 1" text on the screen. Assigned in the Inspector.
     public TextMeshProUGUI waveText;
 
+    // The "Best Wave: 0" text on the screen. Assigned in the Inspector.
+    public TextMeshProUGUI bestWaveText;
+
+    // The highest wave ever reached (saved on the computer, so it survives Restart and closing the game)
+    private int bestWave;
+
     // Reference to the GameManager4 script, so we stop spawning after Game Over
     private GameManager4 gameManager;
 
@@ -31,6 +37,10 @@ public class SpawnManager4 : MonoBehaviour
     {
         // Find the object named "Game Manager" and get its GameManager4 script
         gameManager = GameObject.Find("Game Manager").GetComponent<GameManager4>();
+
+        // Load the saved best wave ("BestWave"); if nothing was saved yet, use 0. Then show it.
+        bestWave = PlayerPrefs.GetInt("BestWave", 0);
+        bestWaveText.text = "Best Wave: " + bestWave;
 
         // Nothing is spawned here any more: the Game Manager calls StartSpawning() when the Start button is clicked
     }
@@ -50,6 +60,14 @@ public class SpawnManager4 : MonoBehaviour
     {
         // Show the current wave number on the screen
         waveText.text = "Wave: " + waveNumber;
+
+        // New record? Remember it, save it on the computer, and show it
+        if (waveNumber > bestWave)
+        {
+            bestWave = waveNumber;
+            PlayerPrefs.SetInt("BestWave", bestWave);
+            bestWaveText.text = "Best Wave: " + bestWave;
+        }
 
         // Repeat enemiesToSpawn times: i = 0, 1, 2, ...
         for (int i = 0; i < enemiesToSpawn; i++)
