@@ -28,6 +28,14 @@ public class PlayerController4 : MonoBehaviour
     // Reference to the GameManager4 script, so the player can tell it when the game is over
     private GameManager4 gameManager;
 
+    // The Audio Source on the Player, used to play sound effects
+    private AudioSource playerAudio;
+
+    // Sound effects (from the Unit 3 Course Library). Assigned in the Inspector.
+    public AudioClip powerupSound;
+    public AudioClip hitSound;
+    public AudioClip fallSound;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -42,6 +50,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Find the object named "Game Manager" and get its GameManager4 script
         gameManager = GameObject.Find("Game Manager").GetComponent<GameManager4>();
+
+        // Find the Audio Source on this Player once and keep it
+        playerAudio = GetComponent<AudioSource>();
     }
 
     // OnEnable is called every time this component becomes enabled and active
@@ -83,6 +94,9 @@ public class PlayerController4 : MonoBehaviour
         if (transform.position.y < -10 && gameManager.isGameActive)
         {
             gameManager.GameOver();
+
+            // Play the fall sound once
+            playerAudio.PlayOneShot(fallSound, 1.0f);
         }
     }
 
@@ -94,6 +108,9 @@ public class PlayerController4 : MonoBehaviour
         {
             hasPowerup = true;
             Destroy(other.gameObject);
+
+            // Play the powerup sound once
+            playerAudio.PlayOneShot(powerupSound, 1.0f);
 
             // Start the timer that will switch the powerup off again
             StartCoroutine(PowerupCountdownRoutine());
@@ -119,6 +136,12 @@ public class PlayerController4 : MonoBehaviour
     // Called automatically when the player bumps into a solid (non-trigger) collider
     private void OnCollisionEnter(Collision collision)
     {
+        // Play the hit sound every time we bump into an enemy (with or without the powerup)
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            playerAudio.PlayOneShot(hitSound, 1.0f);
+        }
+
         // Only react when we hit an Enemy AND we currently have the powerup
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
