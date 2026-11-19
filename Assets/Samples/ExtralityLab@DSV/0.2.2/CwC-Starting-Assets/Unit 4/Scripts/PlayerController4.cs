@@ -22,6 +22,9 @@ public class PlayerController4 : MonoBehaviour
     // Which type of powerup the player has picked up. Public so we can watch it in the Inspector.
     public PowerupType currentPowerupType;
 
+    // How many seconds the Freeze powerup stops the enemies
+    private float freezeDuration = 4.0f;
+
     // How hard enemies are knocked away when we hit them with the powerup
     private float powerupStrength = 15.0f;
 
@@ -155,8 +158,23 @@ public class PlayerController4 : MonoBehaviour
             // Show a burst where the powerup was
             PlayEffect(powerupParticle, other.transform.position);
 
-            // Start the timer that will switch the powerup off again
-            StartCoroutine(PowerupCountdownRoutine());
+            if (currentPowerupType == PowerupType.Freeze)
+            {
+                // Freeze every enemy that is on the island right now
+                Enemy[] enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+                foreach (Enemy enemy in enemies)
+                {
+                    enemy.Freeze(freezeDuration);
+                }
+
+                // Start the timer; the ring shows as long as the freeze lasts
+                StartCoroutine(PowerupCountdownRoutine(freezeDuration));
+            }
+            else
+            {
+                // Knockback: start the 7-second timer that will switch the powerup off again
+                StartCoroutine(PowerupCountdownRoutine(7));
+            }
 
             // Show the indicator ring
             powerupIndicator.gameObject.SetActive(true);
@@ -164,10 +182,10 @@ public class PlayerController4 : MonoBehaviour
     }
 
     // A coroutine: a method that can pause and continue later
-    IEnumerator PowerupCountdownRoutine()
+    IEnumerator PowerupCountdownRoutine(float seconds)
     {
-        // Wait 7 seconds (the rest of the game keeps running meanwhile)
-        yield return new WaitForSeconds(7);
+        // Wait "seconds" seconds (7 for Knockback, 4 for Freeze); the rest of the game keeps running meanwhile
+        yield return new WaitForSeconds(seconds);
 
         // Time is up: the player loses the powerup
         hasPowerup = false;
