@@ -972,7 +972,9 @@ MonoBehaviour:
   enemyPrefab: {fileID: 7340000000000000000, guid: 4d9b93a6dc254bcbb4eeff4fb71ff47e, type: 3}
   enemyCount: 0
   waveNumber: 1
-  powerupPrefab: {fileID: 8120000000000000001, guid: ddb2bd6d005f43bc916067bbec7dc83e, type: 3}
+  powerupPrefabs:
+  - {fileID: 8120000000000000001, guid: ddb2bd6d005f43bc916067bbec7dc83e, type: 3}
+  - {fileID: 8130000000000000001, guid: 7b9d3b9c462347e88448a73341566ded, type: 3}
   waveText: {fileID: 1590000124}
   bestWaveText: {fileID: 1590000224}
 --- !u!1001 &1590000061
@@ -2598,3 +2600,4 @@ SceneRoots:
   - {fileID: 1590000102}
   - {fileID: 1590000112}
   - {fileID: 1590000202}
+

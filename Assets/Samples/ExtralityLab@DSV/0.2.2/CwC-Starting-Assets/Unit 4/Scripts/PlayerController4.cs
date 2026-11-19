@@ -46,6 +46,18 @@ public class PlayerController4 : MonoBehaviour
     public ParticleSystem hitParticle;
     public ParticleSystem powerupParticle;
 
+    // How strong the jump is (an instant upward push). Editable in the Inspector.
+    public float jumpForce = 10f;
+
+    // Seconds to wait after a jump before the player can jump again
+    private float jumpCooldown = 2.0f;
+
+    // True when the player is touching the island (so no jumping in mid-air)
+    private bool isOnGround = true;
+
+    // True while the jump cooldown is running
+    private bool isJumpCoolingDown;
+
     // Where the player starts; used to respawn after falling off
     private Vector3 startPosition;
 
@@ -102,6 +114,17 @@ public class PlayerController4 : MonoBehaviour
         // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
 
+        // Jump: Space was pressed this frame, the game is running, we are on the ground, and the cooldown is over
+        if (controls.Player.Jump.WasPressedThisFrame() && gameManager.isGameActive && isOnGround && !isJumpCoolingDown)
+        {
+            // One instant upward push
+            playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isOnGround = false;
+
+            // Start the 2-second wait before the next jump
+            StartCoroutine(JumpCooldownRoutine());
+        }
+
         // Keep the indicator under the player (0.5 lower, around the ball's base)
         powerupIndicator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
 
@@ -137,6 +160,9 @@ public class PlayerController4 : MonoBehaviour
         transform.position = startPosition;
         playerRb.linearVelocity = Vector3.zero;
         playerRb.angularVelocity = Vector3.zero;
+
+        // Back on the island, so jumping is allowed again
+        isOnGround = true;
     }
 
     // Called automatically when the player enters a trigger collider (like the Powerup)
@@ -194,9 +220,23 @@ public class PlayerController4 : MonoBehaviour
         powerupIndicator.gameObject.SetActive(false);
     }
 
+    // A coroutine: blocks jumping for jumpCooldown seconds
+    IEnumerator JumpCooldownRoutine()
+    {
+        isJumpCoolingDown = true;
+        yield return new WaitForSeconds(jumpCooldown);
+        isJumpCoolingDown = false;
+    }
+
     // Called automatically when the player bumps into a solid (non-trigger) collider
     private void OnCollisionEnter(Collision collision)
     {
+        // Touching anything that is not an enemy (the island) means we have landed
+        if (!collision.gameObject.CompareTag("Enemy"))
+        {
+            isOnGround = true;
+        }
+
         // Play the hit sound every time we bump into an enemy (with or without the powerup)
         if (collision.gameObject.CompareTag("Enemy"))
         {

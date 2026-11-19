@@ -17,8 +17,8 @@ public class SpawnManager4 : MonoBehaviour
     // Which wave we are on; also how many enemies that wave has. Public so we can watch it in the Inspector.
     public int waveNumber = 1;
 
-    // The Powerup prefab to create a copy of with each wave. Assigned in the Inspector.
-    public GameObject powerupPrefab;
+    // All the powerup prefabs (the gem and the Freeze star). One is picked at random each wave. Assigned in the Inspector.
+    public GameObject[] powerupPrefabs;
 
     // The "Wave: 1" text on the screen. Assigned in the Inspector.
     public TextMeshProUGUI waveText;
@@ -51,8 +51,8 @@ public class SpawnManager4 : MonoBehaviour
         // Spawn wave 1 (waveNumber is 1, so 1 enemy)
         SpawnEnemyWave(waveNumber);
 
-        // Also spawn one powerup at a random position
-        Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
+        // Also spawn one random powerup
+        SpawnRandomPowerup();
     }
 
     // Spawns a wave of enemies; enemiesToSpawn says how many, each at its own random position
@@ -74,6 +74,16 @@ public class SpawnManager4 : MonoBehaviour
         {
             Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
         }
+    }
+
+    // Picks one powerup from the list at random (gem or Freeze star, 50/50) and places it on the island
+    void SpawnRandomPowerup()
+    {
+        // Random position in the list: 0 or 1 (powerupPrefabs.Length itself is never picked)
+        int index = Random.Range(0, powerupPrefabs.Length);
+        GameObject powerup = powerupPrefabs[index];
+
+        Instantiate(powerup, GenerateSpawnPosition(), powerup.transform.rotation);
     }
 
     // Picks a random point on the island and gives (returns) it back to whoever called this method
@@ -101,8 +111,8 @@ public class SpawnManager4 : MonoBehaviour
             waveNumber++;
             SpawnEnemyWave(waveNumber);
 
-            // Give the player a new powerup with every new wave
-            Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
+            // Give the player a new random powerup with every new wave
+            SpawnRandomPowerup();
         }
     }
 }
