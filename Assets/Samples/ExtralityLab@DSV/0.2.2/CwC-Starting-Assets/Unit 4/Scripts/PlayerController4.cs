@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+// Gives us SceneManager, used to reload the scene when the player falls off
+using UnityEngine.SceneManagement;
 
 // Named PlayerController4 because Unit 1 already has a class called PlayerController
 public class PlayerController4 : MonoBehaviour
@@ -46,6 +48,13 @@ public class PlayerController4 : MonoBehaviour
         Debug.Log(controls.Player.Move);
     }
 
+    // OnDisable is called when this component is turned off or destroyed (for example when the scene restarts)
+    void OnDisable()
+    {
+        // Turn the Player action map off again, so Unity can clean it up (no leak warning)
+        controls.Player.Disable();
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -58,6 +67,18 @@ public class PlayerController4 : MonoBehaviour
 
         // Keep the indicator under the player (0.5 lower, around the ball's base)
         powerupIndicator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
+
+        // If the player has fallen far below the island, start the game again
+        if (transform.position.y < -10)
+        {
+            RestartGame();
+        }
+    }
+
+    // Loads the current scene again, so everything starts fresh (wave 1, enemies, powerup)
+    private void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Called automatically when the player enters a trigger collider (like the Powerup)

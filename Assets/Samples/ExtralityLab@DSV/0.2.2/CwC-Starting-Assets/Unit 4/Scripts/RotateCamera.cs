@@ -23,6 +23,13 @@ public class RotateCamera : MonoBehaviour
         Debug.Log(controls.Player.Move);
     }
 
+    // OnDisable is called when this component is turned off or destroyed (for example when the scene restarts)
+    void OnDisable()
+    {
+        // Turn the Player action map off again, so Unity can clean it up (no leak warning)
+        controls.Player.Disable();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
