@@ -1,7 +1,5 @@
 using System.Collections;
 using UnityEngine;
-// Gives us SceneManager, used to reload the scene when the player falls off
-using UnityEngine.SceneManagement;
 
 // Named PlayerController4 because Unit 1 already has a class called PlayerController
 public class PlayerController4 : MonoBehaviour
@@ -27,6 +25,9 @@ public class PlayerController4 : MonoBehaviour
     // The ring shown around the player while the powerup is active. Assigned in the Inspector.
     public GameObject powerupIndicator;
 
+    // Reference to the GameManager4 script, so the player can tell it when the game is over
+    private GameManager4 gameManager;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -38,6 +39,9 @@ public class PlayerController4 : MonoBehaviour
 
         // Find the GameObject named "Focal Point" in the scene once and keep it
         focalPoint = GameObject.Find("Focal Point");
+
+        // Find the object named "Game Manager" and get its GameManager4 script
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager4>();
     }
 
     // OnEnable is called every time this component becomes enabled and active
@@ -68,17 +72,12 @@ public class PlayerController4 : MonoBehaviour
         // Keep the indicator under the player (0.5 lower, around the ball's base)
         powerupIndicator.transform.position = transform.position + new Vector3(0, -0.5f, 0);
 
-        // If the player has fallen far below the island, start the game again
-        if (transform.position.y < -10)
+        // If the player has fallen far below the island (and the game is still running), it's Game Over.
+        // The isGameActive check makes sure GameOver() runs only once, not every frame while falling.
+        if (transform.position.y < -10 && gameManager.isGameActive)
         {
-            RestartGame();
+            gameManager.GameOver();
         }
-    }
-
-    // Loads the current scene again, so everything starts fresh (wave 1, enemies, powerup)
-    private void RestartGame()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Called automatically when the player enters a trigger collider (like the Powerup)

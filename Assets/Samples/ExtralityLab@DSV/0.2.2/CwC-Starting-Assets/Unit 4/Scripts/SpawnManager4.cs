@@ -23,9 +23,15 @@ public class SpawnManager4 : MonoBehaviour
     // The "Wave: 1" text on the screen. Assigned in the Inspector.
     public TextMeshProUGUI waveText;
 
+    // Reference to the GameManager4 script, so we stop spawning after Game Over
+    private GameManager4 gameManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Find the object named "Game Manager" and get its GameManager4 script
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager4>();
+
         // Spawn wave 1 (waveNumber is 1, so 1 enemy) when the game starts
         SpawnEnemyWave(waveNumber);
 
@@ -65,8 +71,8 @@ public class SpawnManager4 : MonoBehaviour
         // Count every object in the scene that has the Enemy script on it
         enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
 
-        // No enemies left? Go to the next wave and spawn that many enemies
-        if (enemyCount == 0)
+        // No enemies left (and the game is still running)? Go to the next wave and spawn that many enemies
+        if (enemyCount == 0 && gameManager.isGameActive)
         {
             waveNumber++;
             SpawnEnemyWave(waveNumber);
