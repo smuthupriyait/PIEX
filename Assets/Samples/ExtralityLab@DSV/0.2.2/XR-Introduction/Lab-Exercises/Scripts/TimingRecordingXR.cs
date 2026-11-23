@@ -2,10 +2,13 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TimingRecordingXR : MonoBehaviour
 {
-    public KeyCode resetKeyCode = KeyCode.R;
+    // public KeyCode resetKeyCode = KeyCode.R;
+    // The action that restarts the scene (UI/Restart: R key or the gamepad's Start button). Chosen in the Inspector.
+    public InputActionReference restartActionReference;
 
     public Rigidbody startingMarble;
     public SceneCompletion sceneCompletion;
@@ -47,7 +50,8 @@ public class TimingRecordingXR : MonoBehaviour
 
         textMesh.text = timer.ToString ("0.00");
         
-        if(Input.GetKeyDown (resetKeyCode))
+        // if(Input.GetKeyDown (resetKeyCode))
+        if(restartActionReference.action.WasPressedThisFrame())
             sceneCompletion.ReloadLevel ();
     }
 
