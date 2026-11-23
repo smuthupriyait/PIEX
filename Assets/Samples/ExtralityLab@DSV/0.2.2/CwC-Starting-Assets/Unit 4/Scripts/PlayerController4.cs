@@ -46,8 +46,8 @@ public class PlayerController4 : MonoBehaviour
     public ParticleSystem hitParticle;
     public ParticleSystem powerupParticle;
 
-    // How strong the jump is (an instant upward push). Editable in the Inspector.
-    public float jumpForce = 10f;
+    // How strong the jump is (an instant upward push). 16 is high enough to jump over an enemy. Editable in the Inspector.
+    public float jumpForce = 16f;
 
     // Seconds to wait after a jump before the player can jump again
     private float jumpCooldown = 2.0f;
@@ -120,6 +120,9 @@ public class PlayerController4 : MonoBehaviour
             // One instant upward push
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isOnGround = false;
+
+            // Shows the jump strength and the current gravity in the Console (to check the jump height)
+            Debug.Log("Jump! jumpForce = " + jumpForce + ", gravity = " + Physics.gravity);
 
             // Start the 2-second wait before the next jump
             StartCoroutine(JumpCooldownRoutine());
