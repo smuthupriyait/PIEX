@@ -12,6 +12,7 @@
     "com.unity.timeline": "1.8.12",
     "com.unity.ugui": "2.0.0",
     "com.unity.visualscripting": "1.9.11",
+    "com.unity.xr.management": "4.5.4",
     "se.su.dsv.extralitylab.unity": "https://gitea.dsv.su.se/ExtralityLab/se.su.dsv.extralitylab.unity.git",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
