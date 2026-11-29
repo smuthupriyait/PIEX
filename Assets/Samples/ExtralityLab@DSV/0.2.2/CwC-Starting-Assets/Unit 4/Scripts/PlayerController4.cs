@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+// Gives us InputActionReference and Keyboard (used by the XR controls)
+using UnityEngine.InputSystem;
 
 // Named PlayerController4 because Unit 1 already has a class called PlayerController
 public class PlayerController4 : MonoBehaviour
@@ -61,6 +63,16 @@ public class PlayerController4 : MonoBehaviour
     // Where the player starts; used to respawn after falling off
     private Vector3 startPosition;
 
+    [Header("XR controls (optional - leave empty for the desktop version)")]
+    // The XR camera (the headset). The ball rolls relative to where the player is looking. Assigned in the Inspector.
+    public Transform xrViewDirection;
+
+    // The left thumbstick action (XRI Left Locomotion/Move). Assigned in the Inspector.
+    public InputActionReference xrMoveAction;
+
+    // True when both XR fields are filled in, so the XR controls are used instead of the desktop controls
+    private bool UseXRControls => xrViewDirection != null && xrMoveAction != null;
+
     // Awake is called once when the object is created, before OnEnable and Start
     void Awake()
     {
@@ -89,6 +101,12 @@ public class PlayerController4 : MonoBehaviour
         // Turn on the Player action map so its actions (like Move) start reading input
         controls.Player.Enable();
         Debug.Log(controls.Player.Move);
+
+        // In XR, also turn on the left thumbstick action so we can read it
+        if (UseXRControls)
+        {
+            xrMoveAction.action.Enable();
+        }
     }
 
     // OnDisable is called when this component is turned off or destroyed (for example when the scene restarts)
@@ -101,18 +119,27 @@ public class PlayerController4 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Read the Move action: x = left/right (A/D, arrows), y = forward/back (W/S)
-        Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
-        float forwardInput = moveInput.y;
-
-        // Only let the player roll while the game is running (not on the title screen or after Game Over)
-        if (!gameManager.isGameActive)
+        if (UseXRControls)
         {
-            forwardInput = 0;
+            // XR version: the ball rolls relative to where the player is looking
+            MoveWithXRControls();
         }
+        else
+        {
+            // Desktop version (unchanged)
+            // Read the Move action: x = left/right (A/D, arrows), y = forward/back (W/S)
+            Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
+            float forwardInput = moveInput.y;
 
-        // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
-        playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+            // Only let the player roll while the game is running (not on the title screen or after Game Over)
+            if (!gameManager.isGameActive)
+            {
+                forwardInput = 0;
+            }
+
+            // Push the Player in the direction the camera is facing so the ball rolls "away" from the camera
+            playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+        }
 
         // Jump: Space was pressed this frame, the game is running, we are on the ground, and the cooldown is over
         if (controls.Player.Jump.WasPressedThisFrame() && gameManager.isGameActive && isOnGround && !isJumpCoolingDown)
@@ -147,6 +174,37 @@ public class PlayerController4 : MonoBehaviour
                 Respawn();
             }
         }
+    }
+
+    // XR controls: the left thumbstick rolls the ball forward/back/left/right, relative to where the headset looks
+    private void MoveWithXRControls()
+    {
+        // Left thumbstick: x = left/right, y = forward/back
+        Vector2 stick = xrMoveAction.action.ReadValue<Vector2>();
+
+        // Arrow keys do the same, so it can be tested in the Unity Editor with the XR Simulator
+        if (Keyboard.current != null)
+        {
+            if (Keyboard.current.upArrowKey.isPressed) stick.y += 1;
+            if (Keyboard.current.downArrowKey.isPressed) stick.y -= 1;
+            if (Keyboard.current.rightArrowKey.isPressed) stick.x += 1;
+            if (Keyboard.current.leftArrowKey.isPressed) stick.x -= 1;
+        }
+        stick = Vector2.ClampMagnitude(stick, 1f);
+
+        // Only let the player roll while the game is running (not on the title screen or after Game Over)
+        if (!gameManager.isGameActive)
+        {
+            return;
+        }
+
+        // Where the headset is looking, flattened onto the ground (so looking down does not push the ball into the island)
+        Vector3 forward = Vector3.ProjectOnPlane(xrViewDirection.forward, Vector3.up).normalized;
+        Vector3 right = Vector3.ProjectOnPlane(xrViewDirection.right, Vector3.up).normalized;
+
+        // Push the ball in that direction
+        Vector3 direction = forward * stick.y + right * stick.x;
+        playerRb.AddForce(direction * playerSpeed * Time.deltaTime);
     }
 
     // Creates a copy of a particle effect at a position, and removes that copy after 2 seconds
