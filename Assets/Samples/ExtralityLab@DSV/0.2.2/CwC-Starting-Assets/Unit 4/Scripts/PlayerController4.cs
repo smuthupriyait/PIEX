@@ -211,6 +211,12 @@ public class PlayerController4 : MonoBehaviour
     // (the effect is finished by then; this stops old copies from piling up in the Hierarchy)
     private void PlayEffect(ParticleSystem effect, Vector3 position)
     {
+        // No effect assigned in the Inspector (e.g. Hit Particle left empty in the XR scene)? Then show nothing.
+        if (effect == null)
+        {
+            return;
+        }
+
         ParticleSystem copy = Instantiate(effect, position, effect.transform.rotation);
         Destroy(copy.gameObject, 2f);
     }
