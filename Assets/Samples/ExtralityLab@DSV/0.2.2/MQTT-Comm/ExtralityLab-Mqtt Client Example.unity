@@ -1273,7 +1273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1f9428cc3e84629b39f47f1856d4ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  brokerAddress: broker.hivemq.com
+  brokerAddress: test.mosquitto.org
   brokerPort: 1883
   isEncrypted: 0
   connectionDelay: 500
@@ -2180,7 +2180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 879a4434ba811435a9ef135ed6599d68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  brokerAddress: broker.hivemq.com
+  brokerAddress: test.mosquitto.org
   brokerPort: 1883
   isEncrypted: 0
   connectionDelay: 500
@@ -2647,7 +2647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 929097cc73ad448c9b244c29d1cdec93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  brokerAddress: broker.hivemq.com
+  brokerAddress: test.mosquitto.org
   brokerPort: 1883
   isEncrypted: 0
   connectionDelay: 500
@@ -5154,7 +5154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5782227dec2fc4f22b184d846f1c3a14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  brokerAddress: broker.hivemq.com
+  brokerAddress: test.mosquitto.org
   brokerPort: 1883
   isEncrypted: 0
   connectionDelay: 500
