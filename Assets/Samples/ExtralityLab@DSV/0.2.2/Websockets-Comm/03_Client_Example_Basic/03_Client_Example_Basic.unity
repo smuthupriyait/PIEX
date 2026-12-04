@@ -390,7 +390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee1741b8bc7e4d2e9f19b05af2114a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSocketClientExample
-  serverIP: XXX.XXX.XXX.XXX
+  serverIP: 10.39.83.106
   serverPort: 8081
   ledIntensity: 0
 --- !u!1 &1285522290
