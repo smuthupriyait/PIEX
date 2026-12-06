@@ -1024,7 +1024,6 @@ MonoBehaviour:
   waveNumber: 1
   powerupPrefabs:
   - {fileID: 8120000000000000001, guid: ddb2bd6d005f43bc916067bbec7dc83e, type: 3}
-  - {fileID: 8130000000000000001, guid: 7b9d3b9c462347e88448a73341566ded, type: 3}
   waveText: {fileID: 1590000124}
   bestWaveText: {fileID: 1590000224}
 --- !u!1001 &1590000061
