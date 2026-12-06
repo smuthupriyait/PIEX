@@ -52,6 +52,9 @@ public class GameManager4 : MonoBehaviour
         lives = 3;
         livesText.text = "Lives: " + lives;
 
+        // Tell the ESP32 (if connected) to show the lives colour: green for 3 lives
+        if (ESP32Bridge.Instance != null) ESP32Bridge.Instance.SendLives(lives);
+
         // Spawn wave 1 and the first powerup
         spawnManager.StartSpawning();
     }
@@ -61,6 +64,9 @@ public class GameManager4 : MonoBehaviour
     {
         lives--;
         livesText.text = "Lives: " + lives;
+
+        // Tell the ESP32 (if connected) the new lives colour: yellow, red, or off at Game Over
+        if (ESP32Bridge.Instance != null) ESP32Bridge.Instance.SendLives(lives);
 
         if (lives <= 0)
         {
