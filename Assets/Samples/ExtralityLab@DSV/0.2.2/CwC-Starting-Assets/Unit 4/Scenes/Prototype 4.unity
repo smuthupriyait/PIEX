@@ -649,7 +649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a63c110bb682f3499e11c65550b27e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ESP32Bridge
-  serverIP: XXX.XXX.XXX.XXX
+  serverIP: 10.39.83.106
   serverPort: 8081
 --- !u!4 &1553807670
 Transform:
