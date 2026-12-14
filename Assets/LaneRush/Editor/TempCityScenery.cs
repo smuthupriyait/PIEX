@@ -17,6 +17,19 @@ public static class TempCityScenery
         return go;
     }
 
+    // Moves a building sideways until its nearest edge is behind the sidewalk (|x| >= 23)
+    static void PushBack(GameObject go, int side)
+    {
+        if (go == null) return;
+        var rends = go.GetComponentsInChildren<Renderer>();
+        if (rends.Length == 0) return;
+        var b = rends[0].bounds;
+        foreach (var r in rends) b.Encapsulate(r.bounds);
+        float inner = side < 0 ? b.max.x : b.min.x;          // edge closest to the road
+        float shift = side < 0 ? Mathf.Min(0, -23f - inner) : Mathf.Max(0, 23f - inner);
+        go.transform.position += new Vector3(shift, 0, 0);
+    }
+
     [MenuItem("Lane Rush/Add City Scenery")]
     public static void Build()
     {
@@ -49,8 +62,8 @@ public static class TempCityScenery
             // A building every second tile, alternating sides, facing the road
             if (i % 2 == 0)
             {
-                Place(houses[(i / 2) % houses.Length], buildings, new Vector3(-28, 0, z), 90);
-                Place(houses[(i / 2 + 2) % houses.Length], buildings, new Vector3(28, 0, z + 15), -90);
+                PushBack(Place(houses[(i / 2) % houses.Length], buildings, new Vector3(-28, 0, z), 90), -1);
+                PushBack(Place(houses[(i / 2 + 2) % houses.Length], buildings, new Vector3(28, 0, z + 15), -90), 1);
             }
 
             // Trees along the sidewalks
@@ -73,6 +86,12 @@ public static class TempCityScenery
         RenderSettings.ambientLight = new Color(0.756f, 0.787f, 0.849f);
         foreach (var light in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             if (light.type == LightType.Directional) light.color = new Color(1f, 0.957f, 0.839f);
+
+        // Reconnect the road recycler to the new groups
+        var recycler = Object.FindFirstObjectByType<RoadRecycler>();
+        var road = GameObject.Find("CityRoad");
+        if (recycler != null && road != null)
+            recycler.groups = new Transform[] { road.transform, sidewalks, buildings, props };
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
