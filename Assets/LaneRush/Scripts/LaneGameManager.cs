@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-// Lane Rush: keeps track of score and lives and shows them on screen.
+// Lane Rush: start screen, score, lives, Game Over, restart and best score.
 public class LaneGameManager : MonoBehaviour
 {
     public int lives = 3;
@@ -9,22 +11,79 @@ public class LaneGameManager : MonoBehaviour
 
     public Text scoreText;
     public Text livesText;
-    public Text gameOverText;
+    public Text speedText;             // "Speed: 72 km/h"
+    public LaneCarController car;      // to read the current speed
+
+    // Screens
+    public GameObject startPanel;      // title + START button
+    public GameObject gameOverPanel;   // GAME OVER + score + RESTART button
+    public Text finalScoreText;        // "Score: 120   Best: 200"
 
     // Crash effects (like the player crash in Unit 3)
     public GameObject crashParticle;   // smoke/explosion prefab
     public AudioClip[] crashSounds;    // one is picked at random
     public AudioSource audioSource;
 
+    public bool isStarted = false;
     public bool isGameOver = false;
+
+    // Remembered across scene reloads: after RESTART we skip the start screen
+    private static bool skipStartScreen = false;
+
+    // Reset when Play is pressed in the Editor (this project does not reload scripts on Play)
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay()
+    {
+        skipStartScreen = false;
+    }
 
     void Start()
     {
-        // Let the big text grow outside its box so "GAME OVER" is never cut off
-        gameOverText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        gameOverText.verticalOverflow = VerticalWrapMode.Overflow;
-        gameOverText.gameObject.SetActive(false);
+        gameOverPanel.SetActive(false);
         UpdateUI();
+
+        if (skipStartScreen)
+        {
+            StartGame();
+        }
+        else
+        {
+            startPanel.SetActive(true);
+            Time.timeScale = 0f;   // everything waits until START
+        }
+    }
+
+    void Update()
+    {
+        // Show the speed in km/h (game speed x 4.8, so 15 -> 72 km/h)
+        if (speedText != null && car != null)
+        {
+            speedText.text = "Speed: " + Mathf.RoundToInt(car.speed * 4.8f) + " km/h";
+        }
+
+        // Space works like the buttons
+        var keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+        {
+            if (!isStarted) StartGame();
+            else if (isGameOver && Time.timeScale == 0f) RestartGame();
+        }
+    }
+
+    // START button
+    public void StartGame()
+    {
+        isStarted = true;
+        startPanel.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
+    // RESTART button
+    public void RestartGame()
+    {
+        skipStartScreen = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Called by an oncoming car when it gets behind the player without a crash
@@ -65,13 +124,24 @@ public class LaneGameManager : MonoBehaviour
     void GameOver()
     {
         isGameOver = true;
-        gameOverText.gameObject.SetActive(true);
-        Invoke("FreezeGame", 1f);   // wait 1 second so the last crash can be seen
+
+        // Best score is saved on the computer (also works in the browser)
+        int best = PlayerPrefs.GetInt("BestScore", 0);
+        if (score > best)
+        {
+            best = score;
+            PlayerPrefs.SetInt("BestScore", best);
+            PlayerPrefs.Save();
+        }
+        finalScoreText.text = "Score: " + score + "     Best: " + best;
+
+        Invoke("ShowGameOver", 1f);   // wait 1 second so the last crash can be seen
     }
 
-    void FreezeGame()
+    void ShowGameOver()
     {
-        Time.timeScale = 0f;
+        gameOverPanel.SetActive(true);
+        Time.timeScale = 0f;   // freeze the game
     }
 
     void UpdateUI()

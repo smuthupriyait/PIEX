@@ -1,17 +1,36 @@
 using UnityEngine;
 
 // Lane Rush: spawns oncoming cars in random lanes ahead of the player (like SpawnManager in Unit 2).
+// The faster the player drives, the more often new cars appear.
 public class TrafficSpawner : MonoBehaviour
 {
     public GameObject[] carPrefabs;        // Cartoon City cars
     public LaneCarController player;       // the player's car
     public float spawnDistance = 120f;     // how far ahead new cars appear
-    public float spawnInterval = 1.5f;     // seconds between cars
+    public float spawnInterval = 1.5f;     // seconds between cars at the start speed
+    public float minSpawnInterval = 0.7f;  // never more often than this
     public float startDelay = 2f;
+
+    private float startSpeed;
+    private float timer;
 
     void Start()
     {
-        InvokeRepeating("SpawnCar", startDelay, spawnInterval);
+        if (player != null) startSpeed = player.speed;
+        timer = startDelay;
+    }
+
+    void Update()
+    {
+        if (player == null) return;
+        timer -= Time.deltaTime;
+        if (timer > 0f) return;
+
+        SpawnCar();
+
+        // Example: start speed 15 -> every 1.5 s, speed 30 -> every 0.75 s
+        float interval = spawnInterval * startSpeed / player.speed;
+        timer = Mathf.Max(interval, minSpawnInterval);
     }
 
     void SpawnCar()
