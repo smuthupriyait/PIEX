@@ -24,6 +24,9 @@ public class LaneGameManager : MonoBehaviour
     public AudioClip[] crashSounds;    // one is picked at random
     public AudioSource audioSource;
 
+    // Background music (loops while driving)
+    public AudioSource musicSource;
+
     public bool isStarted = false;
     public bool isGameOver = false;
 
@@ -76,6 +79,7 @@ public class LaneGameManager : MonoBehaviour
         isStarted = true;
         startPanel.SetActive(false);
         Time.timeScale = 1f;
+        if (musicSource != null) musicSource.Play();
     }
 
     // RESTART button
@@ -124,6 +128,7 @@ public class LaneGameManager : MonoBehaviour
     void GameOver()
     {
         isGameOver = true;
+        if (musicSource != null) musicSource.Stop();   // silence, so the last crash stands out
 
         // Best score is saved on the computer (also works in the browser)
         int best = PlayerPrefs.GetInt("BestScore", 0);
