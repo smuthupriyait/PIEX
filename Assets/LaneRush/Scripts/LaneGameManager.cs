@@ -73,7 +73,7 @@ public class LaneGameManager : MonoBehaviour
         // Show the speed in km/h (game speed x 4.8, so 15 -> 72 km/h)
         if (speedText != null && car != null)
         {
-            speedText.text = "Speed: " + Mathf.RoundToInt(car.speed * 4.8f) + " km/h";
+            speedText.text = "Speed: " + Mathf.RoundToInt(car.CurrentSpeed * 4.8f) + " km/h";
         }
 
         var keyboard = Keyboard.current;

@@ -12647,7 +12647,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 56
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -12726,7 +12726,7 @@ MonoBehaviour:
     m_FontStyle: 2
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 0
@@ -29553,9 +29553,12 @@ MonoBehaviour:
   - {fileID: 1049787233113196042, guid: ff60e6cbfd0ed6e4bace0ea2a2f5a238, type: 3}
   player: {fileID: 1786296403}
   spawnDistance: 120
-  spawnInterval: 1.5
-  minSpawnInterval: 0.7
+  spawnInterval: 1
+  minSpawnInterval: 0.6
   startDelay: 2
+  oncomingSpeed: 12
+  pairChanceStart: 0.2
+  pairChanceMax: 0.6
 --- !u!4 &1242502457
 Transform:
   m_ObjectHideFlags: 0
@@ -33460,7 +33463,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -33819,7 +33822,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 64
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -34523,7 +34526,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 44
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 0
@@ -42280,7 +42283,7 @@ MonoBehaviour:
   laneChangeSpeed: 15
   maxSpeed: 30
   speedIncrease: 1
-  speedUpEvery: 5
+  speedUpEvery: 4
 --- !u!1 &1786404247
 GameObject:
   m_ObjectHideFlags: 0
