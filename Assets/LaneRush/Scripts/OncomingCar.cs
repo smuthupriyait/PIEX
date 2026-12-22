@@ -68,7 +68,7 @@ public class OncomingCar : MonoBehaviour
         else if (transform.position.x < -0.5f) knockSide = -1f;
         else knockSide = Random.value < 0.5f ? -1f : 1f;
 
-        if (gameManager != null) gameManager.LoseLife(transform.position);
+        if (gameManager != null) gameManager.LoseLife(transform);
         Destroy(gameObject, 2f);   // gone after it has flown away
     }
 }

@@ -20,7 +20,8 @@ public class LaneGameManager : MonoBehaviour
     public Text finalScoreText;        // "Score: 120   Best: 200"
 
     // Crash effects (like the player crash in Unit 3)
-    public GameObject crashParticle;   // smoke/explosion prefab
+    public GameObject crashParticle;   // smoke prefab (Unit 3)
+    public GameObject crashBurst;      // orange explosion prefab (Unit 4)
     public AudioClip[] crashSounds;    // one is picked at random
     public AudioSource audioSource;
 
@@ -99,15 +100,23 @@ public class LaneGameManager : MonoBehaviour
     }
 
     // Called by an oncoming car when it hits the player
-    public void LoseLife(Vector3 crashPosition)
+    public void LoseLife(Transform crashedCar)
     {
         if (isGameOver) return;
 
-        // Smoke puff at the crash spot
+        // Smoke attached to the crashed car, so it trails behind it as it flies off the road
         if (crashParticle != null)
         {
-            GameObject fx = Instantiate(crashParticle, crashPosition + Vector3.up, Quaternion.identity);
-            Destroy(fx, 3f);
+            GameObject smoke = Instantiate(crashParticle, crashedCar.position + Vector3.up, Quaternion.identity, crashedCar);
+            smoke.GetComponentInChildren<ParticleSystem>().Play();   // this prefab does not play by itself (like in Unit 3)
+        }
+
+        // Colourful cartoon "boom" where the crash happened
+        if (crashBurst != null)
+        {
+            GameObject boom = Instantiate(crashBurst, crashedCar.position + Vector3.up, Quaternion.identity);
+            boom.GetComponentInChildren<ParticleSystem>().Play();
+            Destroy(boom, 3f);
         }
 
         // Random crash sound

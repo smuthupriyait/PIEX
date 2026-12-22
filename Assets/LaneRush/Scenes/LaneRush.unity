@@ -7130,7 +7130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.85, g: 0.2, b: 0.35, a: 1}
+  m_Color: {r: 0.2, g: 0.7, b: 0.3, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -29547,6 +29547,7 @@ MonoBehaviour:
   gameOverPanel: {fileID: 948869922}
   finalScoreText: {fileID: 279293320}
   crashParticle: {fileID: 2630815748524575241, guid: cb7cd9b0c56a24d49a40784bd3203ae6, type: 3}
+  crashBurst: {fileID: 1176145624114067509, guid: ec46c8c4a3cbc429382ee48bd9169b45, type: 3}
   crashSounds:
   - {fileID: 8300000, guid: 4bcde6de2166e41e284ec46d8a01fb90, type: 3}
   - {fileID: 8300000, guid: 913d6445ee8cc4152a9c18da590ee203, type: 3}
