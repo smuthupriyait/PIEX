@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Lane Rush: start screen, score, lives, Game Over, restart and best score.
+// Lane Rush: start screen with player name, score, lives, Game Over, restart and best score.
 public class LaneGameManager : MonoBehaviour
 {
     public int lives = 3;
@@ -17,7 +17,13 @@ public class LaneGameManager : MonoBehaviour
     // Screens
     public GameObject startPanel;      // title + START button
     public GameObject gameOverPanel;   // GAME OVER + score + RESTART button
-    public Text finalScoreText;        // "Score: 120   Best: 200"
+    public Text finalScoreText;        // "Score: 120   Best: 200 by Sam"
+
+    // Player name and record holder
+    public InputField nameInput;       // "Enter your name" box on the start screen
+    public Text nameHint;              // red "Please enter your name"
+    public Text bestOnStartText;       // "Best: 250 by Sam" on the start screen
+    public Text newBestText;           // "NEW BEST SCORE!" on the Game Over screen
 
     // Crash effects (like the player crash in Unit 3)
     public GameObject crashParticle;   // smoke prefab (Unit 3)
@@ -33,26 +39,31 @@ public class LaneGameManager : MonoBehaviour
 
     // Remembered across scene reloads: after RESTART we skip the start screen
     private static bool skipStartScreen = false;
+    private static string playerName = "";
 
     // Reset when Play is pressed in the Editor (this project does not reload scripts on Play)
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay()
     {
         skipStartScreen = false;
+        playerName = "";
     }
 
     void Start()
     {
         gameOverPanel.SetActive(false);
+        newBestText.gameObject.SetActive(false);
+        nameHint.gameObject.SetActive(false);
         UpdateUI();
 
         if (skipStartScreen)
         {
-            StartGame();
+            BeginDriving();   // PLAY AGAIN: same player, no start screen
         }
         else
         {
             startPanel.SetActive(true);
+            bestOnStartText.text = BestText();
             Time.timeScale = 0f;   // everything waits until START
         }
     }
@@ -65,17 +76,36 @@ public class LaneGameManager : MonoBehaviour
             speedText.text = "Speed: " + Mathf.RoundToInt(car.speed * 4.8f) + " km/h";
         }
 
-        // Space works like the buttons
         var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+        if (keyboard == null) return;
+
+        // Start screen: Enter = START (Space is needed for typing names)
+        if (!isStarted && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
         {
-            if (!isStarted) StartGame();
-            else if (isGameOver && Time.timeScale == 0f) RestartGame();
+            StartGame();
+        }
+
+        // Game Over screen: Space = PLAY AGAIN
+        if (isGameOver && Time.timeScale == 0f && keyboard.spaceKey.wasPressedThisFrame)
+        {
+            RestartGame();
         }
     }
 
-    // START button
+    // START button: only starts when a name is typed
     public void StartGame()
+    {
+        string typedName = nameInput.text.Trim();
+        if (typedName == "")
+        {
+            nameHint.gameObject.SetActive(true);
+            return;
+        }
+        playerName = typedName;
+        BeginDriving();
+    }
+
+    void BeginDriving()
     {
         isStarted = true;
         startPanel.SetActive(false);
@@ -83,10 +113,19 @@ public class LaneGameManager : MonoBehaviour
         if (musicSource != null) musicSource.Play();
     }
 
-    // RESTART button
+    // PLAY AGAIN button: same player
     public void RestartGame()
     {
         skipStartScreen = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // NEW PLAYER button: back to the start screen for the next person
+    public void NewPlayer()
+    {
+        skipStartScreen = false;
+        playerName = "";
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
@@ -139,15 +178,16 @@ public class LaneGameManager : MonoBehaviour
         isGameOver = true;
         if (musicSource != null) musicSource.Stop();   // silence, so the last crash stands out
 
-        // Best score is saved on the computer (also works in the browser)
+        // Best score and its name are saved on the computer (also works in the browser)
         int best = PlayerPrefs.GetInt("BestScore", 0);
         if (score > best)
         {
-            best = score;
-            PlayerPrefs.SetInt("BestScore", best);
+            PlayerPrefs.SetInt("BestScore", score);
+            PlayerPrefs.SetString("BestName", playerName);
             PlayerPrefs.Save();
+            newBestText.gameObject.SetActive(true);
         }
-        finalScoreText.text = "Score: " + score + "     Best: " + best;
+        finalScoreText.text = playerName + ": " + score + "     " + BestText();
 
         Invoke("ShowGameOver", 1f);   // wait 1 second so the last crash can be seen
     }
@@ -156,6 +196,16 @@ public class LaneGameManager : MonoBehaviour
     {
         gameOverPanel.SetActive(true);
         Time.timeScale = 0f;   // freeze the game
+    }
+
+    // "Best: 250 by Sam"
+    string BestText()
+    {
+        int best = PlayerPrefs.GetInt("BestScore", 0);
+        string bestName = PlayerPrefs.GetString("BestName", "");
+        if (best == 0) return "No best score yet - be the first!";
+        if (bestName == "") return "Best: " + best;
+        return "Best: " + best + " by " + bestName;
     }
 
     void UpdateUI()
