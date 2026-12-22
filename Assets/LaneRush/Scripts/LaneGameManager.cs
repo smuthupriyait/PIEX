@@ -161,6 +161,13 @@ public class LaneGameManager : MonoBehaviour
     void UpdateUI()
     {
         scoreText.text = "Score: " + score;
-        livesText.text = "Lives: " + lives;
+        // Hearts: red = lives left, grey = lives lost (e.g. 2 lives -> red red grey)
+        string hearts = "Lives: ";
+        for (int i = 0; i < 3; i++)
+        {
+            if (i < lives) hearts += "<color=#FF3355>\u2665</color>";
+            else hearts += "<color=#555555>\u2665</color>";
+        }
+        livesText.text = hearts;
     }
 }
