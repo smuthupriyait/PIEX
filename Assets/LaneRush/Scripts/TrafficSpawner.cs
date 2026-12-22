@@ -12,6 +12,7 @@ public class TrafficSpawner : MonoBehaviour
     public float minSpawnInterval = 0.6f;  // never more often than this
     public float startDelay = 2f;
     public float oncomingSpeed = 12f;      // how fast the traffic drives towards you
+    public Transform churchFinish;         // no more traffic near the church
 
     // Pairs: two cars side by side, blocking two lanes
     public float pairChanceStart = 0.2f;   // at the start speed: 1 in 5
@@ -56,6 +57,9 @@ public class TrafficSpawner : MonoBehaviour
 
         float x = (lane - 1) * player.laneDistance;
         Vector3 pos = new Vector3(x, player.transform.position.y, player.transform.position.z + spawnDistance);
+
+        // Calm road for the last part before the church
+        if (churchFinish != null && pos.z > churchFinish.position.z - 30f) return;
 
         GameObject prefab = carPrefabs[Random.Range(0, carPrefabs.Length)];
         GameObject car = Instantiate(prefab, pos, Quaternion.Euler(0, 180, 0));   // facing the player

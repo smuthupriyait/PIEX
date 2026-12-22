@@ -3,7 +3,8 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-// Lane Rush: start screen with player name, score, lives, Game Over, restart and best score.
+// Lane Rush: start screen with player name, score, lives, timer to the church,
+// win / too late / game over endings, restart and best score.
 public class LaneGameManager : MonoBehaviour
 {
     public int lives = 3;
@@ -34,6 +35,20 @@ public class LaneGameManager : MonoBehaviour
     // Background music (loops while driving)
     public AudioSource musicSource;
 
+    // Timer: reach the church before time runs out
+    public float timeLimit = 120f;     // 2 minutes
+    public float crashPenalty = 5f;    // seconds lost per crash
+    public Text timerText;             // "Time: 1:45"
+    public RectTransform progressFill; // pink bar that grows towards the church
+    public Text penaltyText;           // red "-5s" after a crash
+    public Transform churchFinish;     // the flower arch in front of the church = finish line
+    public Text endTitleText;          // big title on the end screen (GAME OVER / TOO LATE / YOU MADE IT)
+    public GameObject[] confetti;      // colourful bursts when you win
+
+    private float timeLeft;
+    private float startZ;
+    private bool endScreenShown = false;
+
     public bool isStarted = false;
     public bool isGameOver = false;
 
@@ -54,7 +69,11 @@ public class LaneGameManager : MonoBehaviour
         gameOverPanel.SetActive(false);
         newBestText.gameObject.SetActive(false);
         nameHint.gameObject.SetActive(false);
+        penaltyText.gameObject.SetActive(false);
+        timeLeft = timeLimit;
+        startZ = car.transform.position.z;
         UpdateUI();
+        UpdateTimerUI();
 
         if (skipStartScreen)
         {
@@ -76,6 +95,24 @@ public class LaneGameManager : MonoBehaviour
             speedText.text = "Speed: " + Mathf.RoundToInt(car.CurrentSpeed * 4.8f) + " km/h";
         }
 
+        // Count down while driving, and check if we reached the church
+        if (isStarted && !isGameOver)
+        {
+            timeLeft -= Time.deltaTime;
+            UpdateTimerUI();
+
+            if (car.transform.position.z >= churchFinish.position.z)
+            {
+                Win();
+            }
+            else if (timeLeft <= 0f)
+            {
+                timeLeft = 0f;
+                UpdateTimerUI();
+                EndGame("TOO LATE!\n<size=50>The bride left...</size>", new Color(1f, 0.25f, 0.25f));
+            }
+        }
+
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
 
@@ -86,7 +123,7 @@ public class LaneGameManager : MonoBehaviour
         }
 
         // Game Over screen: Space = PLAY AGAIN
-        if (isGameOver && Time.timeScale == 0f && keyboard.spaceKey.wasPressedThisFrame)
+        if (endScreenShown && keyboard.spaceKey.wasPressedThisFrame)
         {
             RestartGame();
         }
@@ -167,16 +204,53 @@ public class LaneGameManager : MonoBehaviour
         lives--;
         UpdateUI();
 
+        // A crash also costs time
+        timeLeft = Mathf.Max(timeLeft - crashPenalty, 0f);
+        UpdateTimerUI();
+        penaltyText.text = "-" + crashPenalty + "s";
+        penaltyText.gameObject.SetActive(true);
+        CancelInvoke("HidePenalty");
+        Invoke("HidePenalty", 1.2f);
+
         if (lives <= 0)
         {
-            GameOver();
+            EndGame("GAME OVER\n<size=50>Too many crashes!</size>", new Color(1f, 0.25f, 0.25f));
         }
     }
 
-    void GameOver()
+    void HidePenalty()
+    {
+        penaltyText.gameObject.SetActive(false);
+    }
+
+    // Reached the church in time!
+    void Win()
+    {
+        // Bonus: +500 for arriving, +10 for every second left
+        score += 500 + Mathf.RoundToInt(timeLeft) * 10;
+        UpdateUI();
+
+        car.enabled = false;   // the car stops at the church
+
+        foreach (GameObject c in confetti)
+        {
+            Vector3 pos = churchFinish.position + new Vector3(Random.Range(-6f, 6f), Random.Range(3f, 7f), Random.Range(0f, 6f));
+            GameObject fx = Instantiate(c, pos, Quaternion.identity);
+            fx.GetComponentInChildren<ParticleSystem>().Play();
+            Destroy(fx, 4f);
+        }
+
+        EndGame("YOU MADE IT!\n<size=50>Just in time for the wedding!</size>", new Color(1f, 0.85f, 0.3f), false);
+    }
+
+    // All endings: GAME OVER (crashes), TOO LATE (time) and YOU MADE IT (church)
+    void EndGame(string title, Color titleColor, bool freeze = true)
     {
         isGameOver = true;
-        if (musicSource != null) musicSource.Stop();   // silence, so the last crash stands out
+        if (musicSource != null) musicSource.Stop();   // silence, so the ending stands out
+        endTitleText.text = title;
+        endTitleText.color = titleColor;
+        freezeAtEnd = freeze;
 
         // Best score and its name are saved on the computer (also works in the browser)
         int best = PlayerPrefs.GetInt("BestScore", 0);
@@ -192,10 +266,27 @@ public class LaneGameManager : MonoBehaviour
         Invoke("ShowGameOver", 1f);   // wait 1 second so the last crash can be seen
     }
 
+    private bool freezeAtEnd = true;
+
     void ShowGameOver()
     {
         gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;   // freeze the game
+        endScreenShown = true;
+        if (freezeAtEnd) Time.timeScale = 0f;   // freeze the game (not on a win, so the confetti keeps going)
+    }
+
+    void UpdateTimerUI()
+    {
+        int seconds = Mathf.CeilToInt(timeLeft);
+        timerText.text = "Time: " + (seconds / 60) + ":" + (seconds % 60).ToString("00");
+
+        // Last 15 seconds: blink red
+        if (timeLeft <= 15f && Mathf.Repeat(Time.unscaledTime, 0.5f) < 0.25f) timerText.color = new Color(1f, 0.25f, 0.25f);
+        else timerText.color = Color.white;
+
+        // Progress bar: how far from the start to the church
+        float progress = Mathf.InverseLerp(startZ, churchFinish.position.z, car.transform.position.z);
+        progressFill.anchorMax = new Vector2(progress, 1f);
     }
 
     // "Best: 250 by Sam"
