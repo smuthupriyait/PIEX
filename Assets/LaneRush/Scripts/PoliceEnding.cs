@@ -70,7 +70,29 @@ public class PoliceEnding : MonoBehaviour
         // Light bar on the roof: one red and one blue light
         redLights[index] = MakeLight(car.transform, new Vector3(pos.x - 0.4f, b.max.y + 0.15f, pos.z));
         blueLights[index] = MakeLight(car.transform, new Vector3(pos.x + 0.4f, b.max.y + 0.15f, pos.z));
+
+        // "POLICE" written on both sides of the car
+        float textHeight = b.center.y + b.extents.y * 0.1f;
+        MakeLabel(car.transform, new Vector3(b.max.x + 0.02f, textHeight, b.center.z), Vector3.left);
+        MakeLabel(car.transform, new Vector3(b.min.x - 0.02f, textHeight, b.center.z), Vector3.right);
         return car;
+    }
+
+    void MakeLabel(Transform parent, Vector3 pos, Vector3 facing)
+    {
+        GameObject label = new GameObject("PoliceText");
+        label.transform.position = pos;
+        label.transform.rotation = Quaternion.LookRotation(facing);
+        TextMesh text = label.AddComponent<TextMesh>();
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        label.GetComponent<MeshRenderer>().material = text.font.material;
+        text.text = "POLICE";
+        text.fontSize = 60;
+        text.characterSize = 0.07f;
+        text.fontStyle = FontStyle.Bold;
+        text.anchor = TextAnchor.MiddleCenter;
+        text.color = Color.white;
+        label.transform.SetParent(parent, true);
     }
 
     Renderer MakeLight(Transform parent, Vector3 pos)
@@ -111,11 +133,12 @@ public class PoliceEnding : MonoBehaviour
 
         GameObject officer = Instantiate(officerPrefab, from, Quaternion.LookRotation(to - from));
 
-        // The character model has many bodies inside: show only the riot cop
+        // The character model has many bodies inside: show only the man in the dark suit
         foreach (Transform t in officer.GetComponentsInChildren<Transform>(true))
         {
-            if (t.name.StartsWith("CH_")) t.gameObject.SetActive(t.name == "CH_RiotCop");
+            if (t.name.StartsWith("CH_")) t.gameObject.SetActive(t.name == "CH_BusinessMan");
         }
+        AddPoliceCap(officer);
 
         Rigidbody rb = officer.GetComponent<Rigidbody>();
         if (rb != null) rb.isKinematic = true;
@@ -139,6 +162,42 @@ public class PoliceEnding : MonoBehaviour
         anim.SetInteger("Animation_int", 6);   // 6 = salute
         yield return new WaitForSeconds(1.5f);
         anim.SetInteger("Animation_int", 1);   // 1 = arms crossed
+    }
+
+    // Police cap made from simple shapes: navy top, black visor, gold badge. It sits on the head bone,
+    // so it moves with the head during the animations.
+    void AddPoliceCap(GameObject officer)
+    {
+        Transform head = null;
+        foreach (Transform t in officer.GetComponentsInChildren<Transform>())
+        {
+            if (t.name == "Head_jnt") head = t;
+        }
+        if (head == null) return;
+
+        // Size and height of the character, to fit the cap on top of the head
+        Bounds b = new Bounds(officer.transform.position, Vector3.zero);
+        foreach (Renderer r in officer.GetComponentsInChildren<Renderer>()) b.Encapsulate(r.bounds);
+        float size = b.size.y * 0.38f;   // cap width compared to body height
+        Vector3 top = new Vector3(head.position.x, b.max.y, head.position.z);
+        Vector3 forward = officer.transform.forward;
+
+        MakeCapPart(head, PrimitiveType.Cylinder, top, new Vector3(size, size * 0.18f, size), new Color(0.1f, 0.12f, 0.3f));
+        MakeCapPart(head, PrimitiveType.Cube, top + forward * size * 0.45f + Vector3.down * size * 0.12f,
+                    new Vector3(size * 0.8f, size * 0.05f, size * 0.4f), new Color(0.05f, 0.05f, 0.05f));
+        MakeCapPart(head, PrimitiveType.Cube, top + forward * size * 0.5f,
+                    new Vector3(size * 0.2f, size * 0.2f, size * 0.05f), new Color(1f, 0.8f, 0.2f));
+    }
+
+    void MakeCapPart(Transform head, PrimitiveType shape, Vector3 pos, Vector3 scale, Color color)
+    {
+        GameObject part = GameObject.CreatePrimitive(shape);
+        Destroy(part.GetComponent<Collider>());
+        part.transform.position = pos;
+        part.transform.rotation = head.root.rotation;
+        part.transform.localScale = scale;
+        part.GetComponent<Renderer>().material.color = color;
+        part.transform.SetParent(head, true);
     }
 
     // Camera leaves the car and flies up to a side view of the police scene
