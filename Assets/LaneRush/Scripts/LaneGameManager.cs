@@ -45,6 +45,7 @@ public class LaneGameManager : MonoBehaviour
     public Text endTitleText;          // big title on the end screen (GAME OVER / TOO LATE / YOU MADE IT)
     public GameObject[] confetti;      // colourful bursts when you win
     public PoliceEnding policeEnding;  // police box in the groom when all lives are lost
+    public BrideEnding brideEnding;    // bride at the church, only when you win
 
     private float timeLeft;
     private float startZ;
@@ -242,6 +243,7 @@ public class LaneGameManager : MonoBehaviour
         UpdateUI();
 
         car.enabled = false;   // the car stops at the church
+        if (brideEnding != null) brideEnding.Begin();   // the bride is waiting under the arch
 
         foreach (GameObject c in confetti)
         {

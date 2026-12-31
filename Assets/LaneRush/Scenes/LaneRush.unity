@@ -32482,6 +32482,7 @@ GameObject:
   - component: {fileID: 1264169271}
   - component: {fileID: 1264169273}
   - component: {fileID: 1264169274}
+  - component: {fileID: 1264169275}
   m_Layer: 0
   m_Name: LaneGameManager
   m_TagString: Untagged
@@ -32536,6 +32537,7 @@ MonoBehaviour:
   - {fileID: 4222606600419231085, guid: ef43e5aef41c142fb85a7658a397dc75, type: 3}
   - {fileID: 6299468115359657815, guid: 6cbc21f5e9162483993a2b84b14d5ac8, type: 3}
   policeEnding: {fileID: 1264169274}
+  brideEnding: {fileID: 1264169275}
   isStarted: 0
   isGameOver: 0
 --- !u!4 &1264169272
@@ -32667,6 +32669,21 @@ MonoBehaviour:
   spawner: {fileID: 1242502456}
   officerPrefab: {fileID: 100000, guid: b186f9485a0828b468f98fe846ae1a68, type: 3}
   policeSpeed: 25
+--- !u!114 &1264169275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264169270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55eac7da0580d9847ace3c541808975b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrideEnding
+  groom: {fileID: 1786296403}
+  churchFinish: {fileID: 920602053}
+  bridePrefab: {fileID: 100000, guid: d70170446aa035f40a2429d04ab83ea6, type: 3}
 --- !u!1 &1268116061
 GameObject:
   m_ObjectHideFlags: 0
