@@ -20471,7 +20471,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 48
+    m_MaxSize: 64
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -32481,6 +32481,7 @@ GameObject:
   - component: {fileID: 1264169272}
   - component: {fileID: 1264169271}
   - component: {fileID: 1264169273}
+  - component: {fileID: 1264169274}
   m_Layer: 0
   m_Name: LaneGameManager
   m_TagString: Untagged
@@ -32534,6 +32535,7 @@ MonoBehaviour:
   - {fileID: 3603594204106460700, guid: 743ce290c74ae49c19aa3f128322fc7e, type: 3}
   - {fileID: 4222606600419231085, guid: ef43e5aef41c142fb85a7658a397dc75, type: 3}
   - {fileID: 6299468115359657815, guid: 6cbc21f5e9162483993a2b84b14d5ac8, type: 3}
+  policeEnding: {fileID: 1264169274}
   isStarted: 0
   isGameOver: 0
 --- !u!4 &1264169272
@@ -32649,6 +32651,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1264169274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264169270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed759dbaa5446b4090b03c057425ce6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoliceEnding
+  groom: {fileID: 1786296403}
+  spawner: {fileID: 1242502456}
+  officerPrefab: {fileID: 100000, guid: b186f9485a0828b468f98fe846ae1a68, type: 3}
+  policeSpeed: 25
 --- !u!1 &1268116061
 GameObject:
   m_ObjectHideFlags: 0
@@ -49493,7 +49511,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 48
+    m_MaxSize: 60
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1

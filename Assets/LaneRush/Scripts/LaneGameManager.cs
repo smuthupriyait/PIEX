@@ -44,6 +44,7 @@ public class LaneGameManager : MonoBehaviour
     public Transform churchFinish;     // the flower arch in front of the church = finish line
     public Text endTitleText;          // big title on the end screen (GAME OVER / TOO LATE / YOU MADE IT)
     public GameObject[] confetti;      // colourful bursts when you win
+    public PoliceEnding policeEnding;  // police box in the groom when all lives are lost
 
     private float timeLeft;
     private float startZ;
@@ -214,7 +215,17 @@ public class LaneGameManager : MonoBehaviour
 
         if (lives <= 0)
         {
-            EndGame("GAME OVER\n<size=50>Too many crashes!</size>", new Color(1f, 0.25f, 0.25f));
+            penaltyText.gameObject.SetActive(false);
+            if (policeEnding != null)
+            {
+                // Police box in the groom; the end screen comes after they arrive
+                policeEnding.Begin(crashedCar);
+                EndGame("CAUGHT!\n<size=50>The bride is not happy...</size>", new Color(0.4f, 0.6f, 1f), false, 5.5f);
+            }
+            else
+            {
+                EndGame("GAME OVER\n<size=50>Too many crashes!</size>", new Color(1f, 0.25f, 0.25f));
+            }
         }
     }
 
@@ -244,7 +255,7 @@ public class LaneGameManager : MonoBehaviour
     }
 
     // All endings: GAME OVER (crashes), TOO LATE (time) and YOU MADE IT (church)
-    void EndGame(string title, Color titleColor, bool freeze = true)
+    void EndGame(string title, Color titleColor, bool freeze = true, float showDelay = 1f)
     {
         isGameOver = true;
         if (musicSource != null) musicSource.Stop();   // silence, so the ending stands out
@@ -263,7 +274,7 @@ public class LaneGameManager : MonoBehaviour
         }
         finalScoreText.text = playerName + ": " + score + "     " + BestText();
 
-        Invoke("ShowGameOver", 1f);   // wait 1 second so the last crash can be seen
+        Invoke("ShowGameOver", showDelay);   // wait a moment so the last crash (or the police) can be seen
     }
 
     private bool freezeAtEnd = true;
