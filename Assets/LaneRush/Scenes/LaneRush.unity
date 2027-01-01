@@ -32684,6 +32684,9 @@ MonoBehaviour:
   groom: {fileID: 1786296403}
   churchFinish: {fileID: 920602053}
   bridePrefab: {fileID: 100000, guid: d70170446aa035f40a2429d04ab83ea6, type: 3}
+  groomManPrefab: {fileID: 100000, guid: b186f9485a0828b468f98fe846ae1a68, type: 3}
+  loveVoice: {fileID: 8300000, guid: df4eaea6d2453304d98b1c58f344452f, type: 3}
+  ringBackVoice: {fileID: 8300000, guid: 95f2f5ca44a708a409de0d07e8508956, type: 3}
 --- !u!1 &1268116061
 GameObject:
   m_ObjectHideFlags: 0

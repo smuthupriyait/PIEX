@@ -61,11 +61,11 @@ public class BrideEnding : MonoBehaviour
         StartCoroutine(JumpForJoy(man.transform, manAnim, 0.3f));
     }
 
-    // TOO LATE: no bride, only her voice from the empty arch
+    // TOO LATE: no bride, only her angry voice (bubble in front of the car, so it is on screen)
     public void TooLate()
     {
         PlayVoice(ringBackVoice);
-        SpeechBubble(churchFinish.position + Vector3.up * 5f, "Here's the ring back!", new Color(0.9f, 0.1f, 0.2f));
+        SpeechBubble(groom.transform.position + new Vector3(0f, 3.5f, 14f), "Here's the ring back!", new Color(0.9f, 0.1f, 0.2f));
     }
 
     GameObject MakePerson(GameObject prefab, Vector3 pos, Vector3 look)
@@ -81,9 +81,10 @@ public class BrideEnding : MonoBehaviour
     void PlayVoice(AudioClip clip)
     {
         if (clip == null) return;
-        AudioSource voice = gameObject.AddComponent<AudioSource>();
-        voice.clip = clip;
-        voice.Play();
+        // Same speaker as the crash sounds
+        AudioSource speaker = GetComponent<LaneGameManager>().audioSource;
+        speaker.PlayOneShot(clip, 1f);
+        Debug.Log("Bride voice: " + clip.name);
     }
 
     // White box with coloured text, floating in the air, facing the camera

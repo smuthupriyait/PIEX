@@ -111,6 +111,7 @@ public class LaneGameManager : MonoBehaviour
             {
                 timeLeft = 0f;
                 UpdateTimerUI();
+                if (brideEnding != null) brideEnding.TooLate();   // "Here's the ring back!"
                 EndGame("TOO LATE!\n<size=50>The bride left...</size>", new Color(1f, 0.25f, 0.25f));
             }
         }
