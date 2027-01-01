@@ -72,6 +72,8 @@ public class LaneGameManager : MonoBehaviour
         newBestText.gameObject.SetActive(false);
         nameHint.gameObject.SetActive(false);
         penaltyText.gameObject.SetActive(false);
+        // "-5s" appears right next to the timer, so you see the time drop
+        penaltyText.rectTransform.anchoredPosition = timerText.rectTransform.anchoredPosition + new Vector2(230f, 0f);
         timeLeft = timeLimit;
         startZ = car.transform.position.z;
         UpdateUI();
@@ -286,6 +288,14 @@ public class LaneGameManager : MonoBehaviour
     {
         gameOverPanel.SetActive(true);
         endScreenShown = true;
+
+        // Hide the driving info, so it does not overlap the big end title
+        speedText.gameObject.SetActive(false);
+        timerText.gameObject.SetActive(false);
+        penaltyText.gameObject.SetActive(false);
+        progressFill.parent.gameObject.SetActive(false);   // progress bar
+        GameObject churchLabel = GameObject.Find("ChurchLabel");
+        if (churchLabel != null) churchLabel.SetActive(false);
         if (freezeAtEnd) Time.timeScale = 0f;   // freeze the game (not on a win, so the confetti keeps going)
     }
 

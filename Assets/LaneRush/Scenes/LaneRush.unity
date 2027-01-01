@@ -19815,8 +19815,9 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Left / Right arrows (or A / D) to change lane
 
-    Dodge the cars and
-    get to the church!'
+    Hold Up arrow (or W) to boost
+
+    Dodge the cars and get to the church!'
 --- !u!222 &748582953
 CanvasRenderer:
   m_ObjectHideFlags: 0
