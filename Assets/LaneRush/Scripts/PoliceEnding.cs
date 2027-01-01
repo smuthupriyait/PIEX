@@ -200,7 +200,8 @@ public class PoliceEnding : MonoBehaviour
         part.transform.SetParent(head, true);
     }
 
-    // Camera leaves the car and flies up to a side view of the police scene
+    // Camera leaves the car and flies up behind the police scene, on the officer's side,
+    // so the groom's car does not hide him and the roadside trees stay out of the way
     // (desktop only - in VR the view must stay steady for comfort)
     IEnumerator MoveCamera(Vector3 g, float side)
     {
@@ -208,10 +209,14 @@ public class PoliceEnding : MonoBehaviour
         if (cam == null) yield break;
         cam.transform.SetParent(null, true);
 
+        // Stop following the groom, otherwise the camera is pulled back behind his car every frame
+        FollowPlayer follow = cam.GetComponent<FollowPlayer>();
+        if (follow != null) follow.enabled = false;
+
         Vector3 startPos = cam.transform.position;
         Quaternion startRot = cam.transform.rotation;
-        Vector3 endPos = new Vector3(g.x - side * 12f, g.y + 9f, g.z - 6f);
-        Quaternion endRot = Quaternion.LookRotation(new Vector3(g.x, g.y, g.z + 2f) - endPos);
+        Vector3 endPos = new Vector3(g.x + side * 8f, g.y + 11f, g.z - 12f);
+        Quaternion endRot = Quaternion.LookRotation(new Vector3(g.x + side * 0.8f, g.y, g.z + 1.5f) - endPos);
 
         float t = 0f;
         while (t < 1f)
